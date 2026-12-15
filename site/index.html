@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chirpkit: See View Counts on X Again, Hide Ads & Download Videos</title>
+<title>Chirpkit: See View Counts on X (Twitter) Again, Hide Ads & Download Videos | Free Chrome Extension</title>
 <meta name="description" content="Chirpkit is a free Chrome extension for X (Twitter). See view counts on every post again, hide ads and paid partnerships, download videos, save posts as images and export your bookmarks.">
 <meta property="og:title" content="Chirpkit: See view counts on X again">
 <meta property="og:description" content="Free Chrome extension for X. View counts back, no ads, video downloads, post images and bookmark export.">
@@ -140,7 +140,7 @@ h2 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0; text-align
   background: var(--x-bg); border: 1px solid transparent; border-radius: 12px; transition: height .45s .15s, border-color .3s .15s, margin .45s .15s; margin-top: 0; }
 .strip.on { height: 36px; border-color: var(--x-line); margin-top: 8px; }
 .strip b { color: var(--blue); font-weight: 700; }
-.adtag { color: var(--x-muted); font-size: 13px; }
+.adtag { color: var(--x-muted); font-size: 12.5px; margin-top: 4px; }
 
 .toast { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 14px); opacity: 0; transition: .3s; white-space: nowrap; z-index: 3;
   background: var(--blue); color: #fff; font: 600 13px/1 Inter, sans-serif; padding: 10px 14px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
@@ -260,16 +260,14 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
       <div class="win">
         <div class="chrome"><i></i><i></i><i></i><span class="url"><svg><use href="#i-lock"/></svg>x.com</span></div>
         <video class="on" src="media/views.mp4" poster="media/views.jpg" muted loop playsinline autoplay preload="auto" aria-label="Scrolling an X feed with view counts after likes"></video>
-        <video src="media/download.mp4" poster="media/download.jpg" muted loop playsinline preload="none" aria-label="Downloading a video from a post"></video>
+        <video style="object-position:bottom" src="media/download.mp4" poster="media/download.jpg" muted loop playsinline preload="none" aria-label="Downloading a video from a post"></video>
         <video src="media/country.mp4" poster="media/country.jpg" muted loop playsinline preload="none" aria-label="A profile with country flags next to the handle"></video>
       </div>
     </div>
     <p class="caption" id="caption">Your feed, the way it was. Every post shows its views again, right after likes.</p>
 
     <div class="badge">
-      <svg><use href="#i-leaf"/></svg>
       <div><b>Free and open source</b><span>MIT licence · code on GitHub</span></div>
-      <svg class="r"><use href="#i-leaf"/></svg>
     </div>
   </section>
 
@@ -317,12 +315,13 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
             <div class="tw solo">
               <div class="av" style="background:#e0a100">BC</div>
               <div class="tb">
-                <div class="th"><b>BrandCo</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@brandco</span><span class="grow"></span><span class="adtag">Ad</span></div>
-                <p class="t">Limited offer: upgrade your workflow today. Tap to learn more.</p>
+                <div class="th"><b>Sam Cole</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@samcole · 3h</span></div>
+                <p class="t">Honestly the best app I've used all year. Link below 👇</p>
+                <div class="adtag">Paid partnership</div>
               </div>
             </div>
           </div></div>
-          <div class="strip"><span>Ad hidden</span><b>Show</b></div>
+          <div class="strip"><span>Paid partnership hidden</span><b>Show</b></div>
           <div class="tw solo" style="margin-top:8px">
             <div class="av" style="background:#2f80ed">NK</div>
             <div class="tb">
