@@ -1,4 +1,4 @@
-// X Utility: background service worker. Saves videos with chrome.downloads.
+// Chirpkit: background service worker. Saves videos with chrome.downloads.
 chrome.runtime.onMessage.addListener((msg) => {
   if (!msg || msg.type !== 'x-utility-download' || !Array.isArray(msg.urls)) return;
   const user = String(msg.user || 'x').replace(/[^\w.-]/g, '_');
@@ -8,12 +8,12 @@ chrome.runtime.onMessage.addListener((msg) => {
     const suffix = msg.urls.length > 1 ? `_${i + 1}` : '';
     chrome.downloads.download({
       url,
-      filename: `X Utility/${user}_${id}${suffix}.mp4`,
+      filename: `Chirpkit/${user}_${id}${suffix}.mp4`,
       conflictAction: 'uniquify',
     });
   });
 });
 
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.storage.sync.get({ views: true, hideAds: true, download: true }, (s) => chrome.storage.sync.set(s));
+  chrome.storage.sync.get({ views: true, hideAds: true, hidePaid: false, download: true, card: true, country: false }, (s) => chrome.storage.sync.set(s));
 });
