@@ -150,7 +150,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
 <script>
   // Theme before paint: saved choice, else the system setting.
   (function () {
-    var t = localStorage.getItem('ck-theme');
+    var t = null; try { t = localStorage.getItem('ck-theme'); } catch (e) {}
     if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
   })();
 </script>
@@ -314,7 +314,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
   icon();
   btn.addEventListener('click', () => {
     root.classList.toggle('dark');
-    localStorage.setItem('ck-theme', root.classList.contains('dark') ? 'dark' : 'light');
+    try { localStorage.setItem('ck-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
     icon();
     document.querySelectorAll('video').forEach((v) => { if (v.offsetParent) v.play().catch(() => {}); });
   });
