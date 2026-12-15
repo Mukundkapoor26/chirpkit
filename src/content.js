@@ -40,12 +40,30 @@
     const m = (group.getAttribute('aria-label') || '').match(/([\d,.\s]+)\s+views?\b/i);
     return m ? Number(m[1].replace(/[^\d]/g, '')) : null;
   }
-  function videosFor(id) {
+  // Full-size photo: X serves the original with name=orig.
+  function photoUrl(u) {
+    const m = /^(https:\/\/pbs\.twimg\.com\/media\/[\w-]+)\.(jpg|jpeg|png|webp)$/.exec(u || '');
+    return m ? `${m[1]}?format=${m[2] === 'jpeg' ? 'jpg' : m[2]}&name=orig` : null;
+  }
+  function ownMedia(t) {
+    if (!t) return [];
+    const photos = ((t.post && t.post.media) || []).filter((m) => m.type === 'photo').map((m) => photoUrl(m.url)).filter(Boolean);
+    return [...(t.videos || []), ...photos];
+  }
+  // Videos and photos of the post, or of the post it quotes when it has none.
+  function mediaFor(id) {
     const t = id && XU.tweets.get(id);
     if (!t) return [];
-    if (t.videos && t.videos.length) return t.videos;
-    const q = t.quoted && XU.tweets.get(t.quoted);
-    return (q && q.videos) || [];
+    const own = ownMedia(t);
+    if (own.length) return own;
+    return ownMedia(t.quoted && XU.tweets.get(t.quoted));
+  }
+  function downloadLabel(urls) {
+    const vids = urls.filter((u) => u.includes('video.twimg.com')).length;
+    const pics = urls.length - vids;
+    if (!pics) return vids > 1 ? 'Download videos' : 'Download video';
+    if (!vids) return pics > 1 ? `Download ${pics} photos` : 'Download photo';
+    return 'Download media';
   }
 
   // ---------------------------------------------------------------- buttons, built from X's own classes
@@ -95,12 +113,12 @@
   function onDownload(btn) {
     const id = btn.getAttribute('data-xu-id');
     const user = btn.getAttribute('data-xu-user') || 'x';
-    const videos = videosFor(id);
-    if (!videos.length) return;
+    const urls = mediaFor(id);
+    if (!urls.length) return;
     try {
-      chrome.runtime.sendMessage({ type: 'x-utility-download', id, user, urls: videos });
+      chrome.runtime.sendMessage({ type: 'x-utility-download', id, user, urls });
     } catch {
-      videos.forEach((u) => window.open(u, '_blank', 'noopener'));
+      urls.forEach((u) => window.open(u, '_blank', 'noopener'));
     }
     const path = btn.querySelector('path');
     path.setAttribute('d', ICONS.check);
@@ -169,14 +187,16 @@
     if (btn.title !== title) btn.title = title;
   }
 
-  // Missing bookmark counts, fetched one post at a time, once per post.
+  // Posts that arrived without their bookmark count, or without their text and
+  // media (only the counts read from the page), fetched one at a time, once each.
   const countAsked = new Set();
   const countQueue = [];
   let countRunning = false, countPausedUntil = 0;
   const COUNT_LIMIT = 150; // per tab: the query is cheap, but stay well under X's limits
+  // Complete: the post's full record (text and media) and its bookmark count.
   function hasCount(id) {
     const t = XU.tweets.get(id);
-    return !!(t && t.post && t.post.counts && typeof t.post.counts.bookmarks === 'number');
+    return !!(t && t.post && t.post.text != null && t.post.counts && typeof t.post.counts.bookmarks === 'number');
   }
   function fetchCounts(id) {
     if (!id || countAsked.has(id) || countAsked.size >= COUNT_LIMIT) return;
@@ -188,7 +208,7 @@
     if (countRunning) return;
     countRunning = true;
     try {
-      while (countQueue.length && XU.settings.bookmarks) {
+      while (countQueue.length) {
         const wait = countPausedUntil - Date.now();
         if (wait > 0) { await new Promise((r) => setTimeout(r, Math.min(wait, 60000))); continue; }
         // Most recently queued first: that's what's on screen now.
@@ -257,11 +277,16 @@
 
     // Bookmarks
     bookmarkCount(group, t, s.bookmarks, id);
+    // No full record yet (text, photos, videos): ask X for this post once.
+    if (id && (s.download || s.card) && !(t && t.post && t.post.text != null)) fetchCounts(id);
 
     // Download
     let dl = group.querySelector('[data-xu-download]');
-    if (s.download && videosFor(id).length) {
-      if (!dl) { dl = buildIconButton(group, 'data-xu-download', 'Download video', ICONS.download, onDownload); placeBeforeShare(group, dl); }
+    const media = s.download ? mediaFor(id) : [];
+    if (media.length) {
+      const label = downloadLabel(media);
+      if (!dl) { dl = buildIconButton(group, 'data-xu-download', label, ICONS.download, onDownload); placeBeforeShare(group, dl); }
+      if (dl.getAttribute('aria-label') !== label) { dl.setAttribute('aria-label', label); dl.title = label; }
       dl.setAttribute('data-xu-id', id);
       if (user) dl.setAttribute('data-xu-user', user);
     } else if (dl) dl.remove();

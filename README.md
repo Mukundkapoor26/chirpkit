@@ -17,7 +17,7 @@
 - **Bookmark counts.** The bookmark button shows how many people saved each post, in X's own style, and updates when you bookmark it.
 - **No ads.** Promoted posts are removed from your timelines, replies and search, whatever plan you're on.
 - **Hide paid partnerships.** Optionally hide posts that are marked as paid promotion.
-- **Video download.** Posts with a video or GIF (or a quoted one) get a download button next to Share. One click saves the highest-quality MP4 to `Downloads/Chirpkit/`.
+- **Media download.** Posts with a video, GIF or photos (or a quoted one) get a download button next to Share. One click saves the highest-quality MP4 or the full-size photos to `Downloads/Chirpkit/`.
 - **Save as image.** Turn any post into a clean card (light, dim or dark), then copy it or download it as a PNG.
 - **Export bookmarks.** Download all your bookmarks as CSV, Markdown or JSON, with text, author, date, stats and media links.
 - **Account country.** Optionally show a flag next to each author's @handle from X's "Account based in" info.

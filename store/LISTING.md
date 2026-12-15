@@ -1,10 +1,10 @@
-# Chrome Web Store submission: Chirpkit 1.2.3
+# Chrome Web Store submission: Chirpkit 1.2.4
 
 Everything the developer console asks for, in order. Files are in this repo.
 
 ## 1. Package
 
-Upload `dist/chirpkit-1.2.3.zip` (Build → Package → Upload new package).
+Upload `dist/chirpkit-1.2.4.zip` (Build → Package → Upload new package).
 
 ## 2. Store listing
 
@@ -30,8 +30,8 @@ The bookmark button shows how many people saved the post, and updates when you b
 🚫 Ad blocker for X
 Promoted tweets are removed from your timeline before they show up, on any plan, with no Premium needed. Posts marked as a paid partnership fold into a thin strip, and you can open one with Show.
 
-⬇ Twitter video downloader
-A download button sits next to Share on every video and GIF. One click saves the best-quality MP4 straight to your Downloads folder.
+⬇ Twitter video and image downloader
+A download button sits next to Share on every video, GIF and photo. One click saves the best-quality MP4 or the full-size photos straight to your Downloads folder.
 
 🖼 Save a tweet as an image
 Turn any post into a clean card that looks exactly like X, in light, dim or dark, with or without the stats. Copy it or download a sharp PNG for slides, threads and newsletters.

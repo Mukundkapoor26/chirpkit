@@ -4,11 +4,14 @@ chrome.runtime.onMessage.addListener((msg) => {
   const user = String(msg.user || 'x').replace(/[^\w.-]/g, '_');
   const id = String(msg.id || Date.now()).replace(/\D/g, '');
   msg.urls.forEach((url, i) => {
-    if (!/^https:\/\/video\.twimg\.com\//.test(url)) return;
+    let ext;
+    if (/^https:\/\/video\.twimg\.com\//.test(url)) ext = 'mp4';
+    else if (/^https:\/\/pbs\.twimg\.com\/media\//.test(url)) ext = (/[?&]format=(\w+)/.exec(url) || [])[1] || 'jpg';
+    else return;
     const suffix = msg.urls.length > 1 ? `_${i + 1}` : '';
     chrome.downloads.download({
       url,
-      filename: `Chirpkit/${user}_${id}${suffix}.mp4`,
+      filename: `Chirpkit/${user}_${id}${suffix}.${ext}`,
       conflictAction: 'uniquify',
     });
   });
