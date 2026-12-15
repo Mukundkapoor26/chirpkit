@@ -210,6 +210,7 @@
     ops: {
       AboutAccountQuery: { id: 'ysRHzREnu4E91WyHK0TzZw', vars: { __relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider: true } },
       BookmarkTimeline: { id: 'CA40p6C8NWX5FBoB_fkV8Q', vars: { count: 20 } },
+      TweetResultByRestId: { id: 'xBkKE4nKrQakPeV3-kd3Kg', vars: {} },
     },
   };
   const GQL_RE = /^(https:\/\/[^/]+)(?:\/i\/api)?\/graphql\/([^/?]+)\/([A-Za-z_]+)/;
@@ -306,6 +307,16 @@
     return { posts, next };
   }
 
+  // One post with its full counts. Profile timelines send some posts without
+  // bookmark_count; this fills it in. The answer goes through emit() like any
+  // other response X gets.
+  async function tweetById(restId) {
+    const r = await gql('TweetResultByRestId', { restId });
+    if (r.rateLimited) return { rateLimited: true, rate: r.rate };
+    emit(r.json);
+    return { ok: true, rate: r.rate };
+  }
+
   // Requests from content.js
   window.addEventListener('message', async (e) => {
     if (e.source !== window || !e.data || !e.data.__xUtilityReq) return;
@@ -315,6 +326,7 @@
     try {
       if (type === 'country') result = await aboutAccount(args.screenName);
       else if (type === 'bookmarks') result = await bookmarksPage(args.cursor);
+      else if (type === 'tweet') result = await tweetById(args.id);
     } catch (err) {
       error = String((err && err.message) || err);
     }

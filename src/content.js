@@ -128,6 +128,8 @@
     // X already shows a number here (some opened posts do): leave it alone.
     const native = !own && pill.querySelector('.x-animated-count-visual');
     const base = t && t.post && t.post.counts && t.post.counts.bookmarks;
+    // A post that arrived without its bookmark count: ask X for it once.
+    if (on && !native && t && t.post && typeof base !== 'number') fetchCounts(t.id || btn.getAttribute('data-xu-id'));
     if (!on || native || typeof base !== 'number') {
       if (own) {
         own.remove();
@@ -167,6 +169,48 @@
     if (btn.title !== title) btn.title = title;
   }
 
+  // Missing bookmark counts, fetched one post at a time, once per post.
+  const countAsked = new Set();
+  const countQueue = [];
+  let countRunning = false, countPausedUntil = 0;
+  const COUNT_LIMIT = 150; // per tab: the query is cheap, but stay well under X's limits
+  function fetchCounts(id) {
+    if (!id || countAsked.has(id) || countAsked.size >= COUNT_LIMIT) return;
+    countAsked.add(id);
+    countQueue.push(id);
+    runCounts();
+  }
+  async function runCounts() {
+    if (countRunning) return;
+    countRunning = true;
+    try {
+      while (countQueue.length && XU.settings.bookmarks) {
+        const wait = countPausedUntil - Date.now();
+        if (wait > 0) { await new Promise((r) => setTimeout(r, Math.min(wait, 60000))); continue; }
+        // Most recently queued first: that's what's on screen now.
+        const id = countQueue.pop();
+        try {
+          const r = await XU.rpc('tweet', { id });
+          if (r && r.rateLimited) {
+            countPausedUntil = (r.rate && r.rate.reset) || Date.now() + 15 * 60000;
+            countQueue.push(id);
+            continue;
+          }
+          if (r && r.rate && !isNaN(r.rate.remaining) && r.rate.remaining <= 20) {
+            countPausedUntil = r.rate.reset || Date.now() + 15 * 60000;
+          }
+        } catch (err) {
+          if (String(err.message) === 'not-ready') countQueue.push(id);
+          else if (/http-4/.test(String(err.message))) break; // the query moved: stop asking
+          await new Promise((r) => setTimeout(r, 2000));
+        }
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    } finally {
+      countRunning = false;
+    }
+  }
+
   // ---------------------------------------------------------------- per action bar
   function processGroup(group) {
     const like = group.querySelector('[data-engagement-action="like"]');
@@ -193,7 +237,7 @@
     } else if (viewsSlot) viewsSlot.remove();
 
     // Bookmarks
-    bookmarkCount(group, t, s.bookmarks);
+    bookmarkCount(group, t && { ...t, id }, s.bookmarks);
 
     // Download
     let dl = group.querySelector('[data-xu-download]');
