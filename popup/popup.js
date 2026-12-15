@@ -35,3 +35,34 @@ document.querySelectorAll('[data-format]').forEach((btn) => {
     });
   });
 });
+
+// ---------------------------------------------------------------- is Chirpkit running in this tab?
+// Two things stop it silently: Chrome's site access for the extension set to
+// "On click" (or a list without x.com), and an X tab that was open before
+// Chirpkit was installed or updated. The popup checks both and offers the fix.
+const X_SITE = /^https:\/\/(x\.com|twitter\.com|pro\.x\.com)\//;
+const alertBox = document.getElementById('alert');
+function showAlert(text, label, onClick) {
+  document.getElementById('alertText').textContent = text;
+  const btn = document.getElementById('alertBtn');
+  btn.textContent = label;
+  btn.onclick = onClick;
+  alertBox.hidden = false;
+}
+(async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab || !X_SITE.test(tab.url || '')) return;
+  const origin = new URL(tab.url).origin + '/*';
+  const allowed = await chrome.permissions.contains({ origins: [origin] }).catch(() => true);
+  if (!allowed) {
+    showAlert('Chrome is blocking Chirpkit on this site.', 'Allow', async () => {
+      const ok = await chrome.permissions.request({ origins: [origin] }).catch(() => false);
+      if (ok) { chrome.tabs.reload(tab.id); window.close(); }
+    });
+    return;
+  }
+  const live = await chrome.tabs.sendMessage(tab.id, { type: 'xu-ping' }).catch(() => false);
+  if (!live) {
+    showAlert('Chirpkit isn\'t running in this tab yet.', 'Refresh', () => { chrome.tabs.reload(tab.id); window.close(); });
+  }
+})();

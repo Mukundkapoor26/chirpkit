@@ -1,10 +1,10 @@
-# Chrome Web Store submission: Chirpkit 1.2.4
+# Chrome Web Store submission: Chirpkit 1.2.5
 
 Everything the developer console asks for, in order. Files are in this repo.
 
 ## 1. Package
 
-Upload `dist/chirpkit-1.2.4.zip` (Build → Package → Upload new package).
+Upload `dist/chirpkit-1.2.5.zip` (Build → Package → Upload new package).
 
 ## 2. Store listing
 
