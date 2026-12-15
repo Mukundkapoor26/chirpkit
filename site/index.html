@@ -3,329 +3,493 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chirpkit: Bring Back View Counts on X, Hide Ads & Download Videos (Free Chrome Extension)</title>
-<meta name="description" content="Chirpkit is a free, open-source Chrome extension for X (Twitter). It brings back view counts, hides ads and paid partnerships, downloads videos, saves posts as images, exports bookmarks and shows where accounts are based.">
-<meta property="og:title" content="Chirpkit: the missing toolkit for X">
-<meta property="og:description" content="View counts back, no ads, video downloads, post images and bookmark export. Free and open source.">
+<title>Chirpkit: See View Counts on X Again, Hide Ads & Download Videos</title>
+<meta name="description" content="Chirpkit is a free Chrome extension for X (Twitter). See view counts on every post again, hide ads and paid partnerships, download videos, save posts as images and export your bookmarks.">
+<meta property="og:title" content="Chirpkit: See view counts on X again">
+<meta property="og:description" content="Free Chrome extension for X. View counts back, no ads, video downloads, post images and bookmark export.">
 <meta property="og:image" content="og.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #ffffff; --fg: #0a0a0a; --muted: #6b6f76; --line: #ececee; --soft: #f5f5f6;
-  --blue: #1d9bf0; --ink: #0a0a0a; --paper: #fff;
-  --t1: #dfe7ff; --t2: #ffe1ea; --t3: #e4f5d4; --t4: #fff1c9; --t5: #e8e1ff; --t6: #d9f1f6;
+  --bg: #0a0a0a; --fg: #fafafa; --muted: #a1a1a1; --card: #171717; --card2: #1f1f1f; --line: #262626; --line2: #2e2e2e;
+  --btn: #fafafa; --btn-fg: #0a0a0a; --blue: #1d9bf0;
+  --x-bg: #000; --x-fg: #e7e9ea; --x-muted: #71767b; --x-line: #2f3336;
 }
-html.dark {
-  --bg: #000; --fg: #f2f2f3; --muted: #8b8f96; --line: #1d1e21; --soft: #0d0e10;
-  --ink: #f2f2f3; --paper: #000;
-  --t1: #14203f; --t2: #3a1622; --t3: #17290f; --t4: #33280a; --t5: #211a3d; --t6: #0d2b31;
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafafa; --fg: #0a0a0a; --muted: #5c5c5c; --card: #f0f0f0; --card2: #e8e8e8; --line: #e3e3e3; --line2: #d4d4d4;
+    --btn: #0a0a0a; --btn-fg: #fafafa;
+    --x-bg: #fff; --x-fg: #0f1419; --x-muted: #536471; --x-line: #e6eaec;
+  }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 17px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  letter-spacing: -.011em; -webkit-font-smoothing: antialiased;
-  transition: background .25s, color .25s;
-}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; letter-spacing: -.006em; }
 a { color: inherit; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
-
-/* nav */
-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid transparent; }
-nav.scrolled { border-bottom-color: var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 18px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.03em; }
-.logo img { width: 28px; height: 28px; border-radius: 8px; }
+.page { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.disp { font-family: "Inter Tight", Inter, sans-serif; font-weight: 500; letter-spacing: -.035em; }
 .grow { flex: 1; }
-.navlink { font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none; }
-.navlink:hover { color: var(--fg); }
-.iconbtn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line);
-  background: transparent; color: var(--fg); cursor: pointer; }
-.iconbtn:hover { background: var(--soft); }
-.iconbtn svg { width: 17px; height: 17px; }
 
-/* buttons */
-.btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 999px; text-decoration: none;
-  font-weight: 600; font-size: 16px; letter-spacing: -.01em; border: 1px solid transparent; transition: transform .12s, background .15s; }
-.btn:active { transform: scale(.98); }
-.btn svg { width: 18px; height: 18px; flex: none; }
-.btn.primary { background: var(--ink); color: var(--paper); }
-.btn.primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
-.btn.ghost { border-color: var(--line); color: var(--fg); }
-.btn.ghost:hover { background: var(--soft); }
-.btn.small { height: 36px; padding: 0 14px; font-size: 14px; gap: 7px; }
-.soon { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: var(--blue); color: #fff; letter-spacing: .01em; }
+/* header */
+header.top { display: flex; align-items: center; gap: 24px; height: 76px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
+.logo img { width: 30px; height: 30px; border-radius: 8px; }
+header.top nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+header.top nav a.l { color: var(--muted); text-decoration: none; }
+header.top nav a.l:hover { color: var(--fg); }
+
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 10px; background: var(--btn); color: var(--btn-fg);
+  font-weight: 500; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; transition: transform .12s, opacity .15s; }
+.btn:hover { opacity: .9; } .btn:active { transform: scale(.98); }
+.btn svg { width: 18px; height: 18px; }
+.btn.sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
 
 /* hero */
-.hero { padding: 72px 0 36px; text-align: center; }
-.pill { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 8px; border-radius: 999px;
-  border: 1px solid var(--line); font-size: 14px; font-weight: 500; color: var(--muted); }
-.pill .x { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; }
-.pill .x svg { width: 11px; height: 11px; }
-h1 { font: 800 clamp(44px, 8vw, 76px)/.98 "Inter Tight", Inter, sans-serif; letter-spacing: -.055em; margin: 26px 0 0; }
-h1 .dim { color: var(--muted); }
-.lede { max-width: 590px; margin: 24px auto 0; font-size: 19px; line-height: 1.55; color: var(--muted); }
-.lede b { color: var(--fg); font-weight: 600; }
-.ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
-.checks { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin: 22px 0 0; padding: 0; list-style: none;
-  font-size: 14px; color: var(--muted); }
-.checks li { display: flex; align-items: center; gap: 6px; }
-.checks svg { width: 15px; height: 15px; color: var(--blue); }
+.hero { text-align: center; padding: 70px 0 0; }
+h1 { font-size: clamp(44px, 8.2vw, 86px); line-height: 1.04; margin: 0; }
+.sub { max-width: 570px; margin: 26px auto 0; font-size: 18px; line-height: 1.6; opacity: .86; }
+.cta { margin-top: 34px; }
+.note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.note b { color: var(--fg); font-weight: 500; }
 
-/* tiles with real recordings */
-.tile { position: relative; border-radius: 28px; overflow: hidden; background: var(--t1); }
-.tile.hero-tile { margin-top: 52px; padding: 36px 36px 0; }
-.tile video, .tile img.shot { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0;
-  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px -20px rgba(0,0,0,.45); background: #000; }
-.tile.inset { padding: 30px 30px 0; }
-.tile.center { padding: 30px; display: grid; place-items: center; }
-.tile.center video { border-radius: 16px; max-width: 360px; }
-.tile.center.wide video { max-width: 100%; border-radius: 14px; }
-.t1 { background: var(--t1); } .t2 { background: var(--t2); } .t3 { background: var(--t3); }
-.t4 { background: var(--t4); } .t5 { background: var(--t5); } .t6 { background: var(--t6); }
-.only-dark { display: none !important; }
-html.dark .only-dark { display: block !important; }
-html.dark .only-light { display: none !important; }
+/* where-you-use-it tabs */
+.tabs { display: inline-flex; gap: 2px; margin: 64px auto 22px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.tabs button { display: flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--muted); font: 500 14px Inter, sans-serif; letter-spacing: -.01em;
+  height: 36px; padding: 0 15px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.tabs button svg { width: 15px; height: 15px; }
+.tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-fg); }
+.stage { position: relative; border-radius: 28px; background: var(--card); overflow: hidden; padding: 48px 64px 0; }
+.dots { position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, var(--blue) 0 3.2px, transparent 3.8px); background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(110% 85% at 100% 0%, #000 0%, transparent 55%); mask-image: radial-gradient(110% 85% at 100% 0%, #000 0%, transparent 55%); }
+.dots.b { background-image: radial-gradient(circle, var(--blue) 0 2.4px, transparent 3px);
+  -webkit-mask-image: radial-gradient(90% 80% at 0% 100%, #000 0%, transparent 55%); mask-image: radial-gradient(90% 80% at 0% 100%, #000 0%, transparent 55%); }
+.win { position: relative; max-width: 860px; margin: 0 auto; border-radius: 14px 14px 0 0; background: #000; border: 1px solid #2a2a2a; border-bottom: 0; overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
+.win .chrome { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; background: #121212; border-bottom: 1px solid #222; }
+.win .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.win .url { margin: 0 auto; transform: translateX(-20px); display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 70px; border-radius: 7px; background: #1e1e1e; color: #8a8a8a; font-size: 12px; }
+.win .url svg { width: 10px; height: 10px; }
+.win video { display: none; width: 100%; height: auto; aspect-ratio: 1134 / 760; object-fit: cover; object-position: top; background: #000; }
+.win video.on { display: block; }
+.caption { margin: 24px auto 0; max-width: 430px; text-align: center; font-size: 15px; opacity: .86; min-height: 48px; }
 
-/* features */
-section { padding: 64px 0 0; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--blue); margin: 0 0 10px; }
-h2 { font: 800 clamp(30px, 5vw, 42px)/1.04 "Inter Tight", Inter, sans-serif; letter-spacing: -.045em; margin: 0; }
-.feat p.copy { margin: 14px 0 28px; color: var(--muted); font-size: 18px; max-width: 620px; }
-.feat p.copy b { color: var(--fg); font-weight: 600; }
-.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
-.notes li { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
-.notes b { display: block; color: var(--fg); font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+.badge { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 70px 0 0; }
+.badge svg { width: 22px; height: 44px; color: var(--blue); }
+.badge svg.r { transform: scaleX(-1); }
+.badge b { display: block; font: 500 24px/1.1 "Inter Tight", Inter, sans-serif; letter-spacing: -.03em; }
+.badge span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; text-align: center; }
 
-/* privacy */
-.private { margin-top: 72px; border-radius: 28px; background: var(--ink); color: var(--paper); padding: 40px; }
-.private h2 { color: var(--paper); }
-.private p { color: color-mix(in srgb, var(--paper) 62%, var(--ink)); font-size: 17px; margin: 12px 0 24px; max-width: 560px; }
-.private ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; font-size: 15px; }
-.private li { display: flex; gap: 10px; align-items: flex-start; }
-.private li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--blue); }
+/* bento */
+h2 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0; text-align: center; }
+.feats { padding-top: 110px; }
+.grid { display: grid; gap: 14px; margin-top: 46px; }
+.row2 { grid-template-columns: 1fr 1fr; } .row3 { grid-template-columns: 1fr 1fr 1fr; margin-top: 14px; }
+.card { border-radius: 16px; background: var(--card); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
+.card .demo { position: relative; height: 270px; padding: 24px 24px 0; overflow: hidden; border-bottom: 1px solid var(--line); }
+.card .demo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(transparent, var(--card)); pointer-events: none; }
+.card .demo.nofade::after { display: none; }
+.card .txt { padding: 22px 24px 26px; }
+.card h3 { margin: 0; font: 500 23px/1.2 "Inter Tight", Inter, sans-serif; letter-spacing: -.025em; }
+.card p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.wide { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; }
+.wide .txt { align-self: center; padding: 30px 28px; }
+.wide .demo { border-bottom: 0; border-left: 1px solid var(--line); height: auto; min-height: 230px; display: grid; place-items: center; padding: 28px; }
+.wide .demo::after { display: none; }
 
-/* install */
-.steps { counter-reset: s; list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
-.steps li { counter-increment: s; display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; font-size: 16px; }
-.steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--soft);
-  display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.steps code { font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 3px 7px; border-radius: 6px; }
+/* X post mockups */
+.tw { display: flex; gap: 10px; padding: 12px 14px 4px; background: var(--x-bg); border: 1px solid var(--x-line); border-radius: 14px; color: var(--x-fg);
+  font: 14.5px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0; text-align: left; }
+.tw + .tw { margin-top: 8px; }
+.tw.solo { padding-bottom: 12px; }
+.av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 Inter, sans-serif; color: #fff; }
+.tb { flex: 1; min-width: 0; }
+.th { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.th b { font-weight: 700; }
+.th .vb { width: 16px; height: 16px; flex: none; }
+.th .h { color: var(--x-muted); overflow: hidden; text-overflow: ellipsis; }
+.th .flag { font-size: 13px; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.th .flag.on { opacity: 1; transform: none; }
+.tw p.t { margin: 2px 0 0; color: var(--x-fg); font-size: 14.5px; line-height: 1.38; }
+.bar { display: flex; align-items: center; justify-content: space-between; margin: 4px -6px 0; color: var(--x-muted); font-size: 12.5px; }
+.act { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px; border-radius: 999px; white-space: nowrap; }
+.act svg { width: 17px; height: 17px; flex: none; }
+.bar .rt { display: flex; }
+.views { overflow: hidden; max-width: 0; opacity: 0; transition: max-width .5s cubic-bezier(.3,.7,.3,1), opacity .4s, color .4s; }
+.views.on { max-width: 90px; opacity: 1; }
+.views.hl { color: var(--blue); }
+.media { position: relative; margin-top: 9px; height: 112px; border-radius: 12px; border: 1px solid var(--x-line); overflow: hidden;
+  background: radial-gradient(circle at 72% 34%, #f5c26b 0 13%, transparent 14%), linear-gradient(180deg, #2b4c7e 0%, #5b7fb0 55%, #24324a 56%, #1b2536 100%); }
+.media .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px; border-radius: 50%; background: rgba(0,0,0,.55); border: 2px solid #fff; display: grid; place-items: center; }
+.media .play::after { content: ""; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
+.media .dur { position: absolute; left: 8px; bottom: 8px; font: 600 11px/1 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.7); padding: 3px 5px; border-radius: 4px; }
+.dl { transition: color .2s, background .2s; }
+.dl.hot { color: var(--blue); background: rgba(29,155,240,.14); }
+.dl.done { color: #00ba7c; }
+
+/* ad collapse */
+.adwrap { display: grid; grid-template-rows: 1fr; margin-top: 8px; transition: grid-template-rows .55s cubic-bezier(.4,.1,.2,1), margin .55s; }
+.adwrap > div { overflow: hidden; min-height: 0; }
+.adwrap.shut { grid-template-rows: 0fr; margin-top: 0; }
+.strip { display: flex; justify-content: space-between; align-items: center; height: 0; overflow: hidden; padding: 0 14px; font: 12.5px/1 -apple-system, BlinkMacSystemFont, sans-serif; color: var(--x-muted);
+  background: var(--x-bg); border: 1px solid transparent; border-radius: 12px; transition: height .45s .15s, border-color .3s .15s, margin .45s .15s; margin-top: 0; }
+.strip.on { height: 36px; border-color: var(--x-line); margin-top: 8px; }
+.strip b { color: var(--blue); font-weight: 700; }
+.adtag { color: var(--x-muted); font-size: 13px; }
+
+.toast { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 14px); opacity: 0; transition: .3s; white-space: nowrap; z-index: 3;
+  background: var(--blue); color: #fff; font: 600 13px/1 Inter, sans-serif; padding: 10px 14px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* save as image */
+.imgcard { width: 252px; margin: 0 auto; padding: 16px; border-radius: 14px; border: 1px solid; transition: background .45s, color .45s, border-color .45s; text-align: left; }
+.imgcard .th b { font: 700 13.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; }
+.imgcard .xl { width: 15px; height: 15px; margin-left: auto; }
+.imgcard .who { display: flex; align-items: center; gap: 8px; }
+.imgcard .who .h { display: block; font: 12.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; opacity: .6; }
+.imgcard p { margin: 10px 0 0; font: 15px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.imgcard .meta { margin-top: 10px; padding-top: 0; font: 12px/1 -apple-system, BlinkMacSystemFont, sans-serif; }
+.imgcard .meta span { opacity: .6; }
+.th-light { background: #fff; color: #0f1419; border-color: #e5e7eb; }
+.th-dim { background: #15202b; color: #f7f9f9; border-color: #38444d; }
+.th-dark { background: #000; color: #e7e9ea; border-color: #2f3336; }
+.seg { display: flex; gap: 2px; margin: 14px auto 0; width: max-content; padding: 3px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); }
+.seg span { font: 600 12px/1 Inter, sans-serif; padding: 7px 11px; border-radius: 999px; color: var(--muted); transition: .3s; }
+.seg span.on { background: var(--btn); color: var(--btn-fg); }
+
+/* export */
+.exp { width: 100%; max-width: 360px; }
+.lim { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); }
+.lim span { text-align: center; font: 600 12.5px/1 Inter, sans-serif; padding: 8px 0; border-radius: 999px; color: var(--muted); transition: .3s; }
+.lim span.on { background: var(--btn); color: var(--btn-fg); }
+.fmt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+.fmt span { text-align: center; font: 600 13px/1 Inter, sans-serif; padding: 10px 0; border-radius: 999px; border: 1px solid var(--line2); transition: .3s; }
+.fmt span.on { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.pillbar { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 7px 7px 16px; border-radius: 999px; background: #0f1419; color: #fff; border: 1px solid #2f3336;
+  font: 600 13px/1 Inter, sans-serif; opacity: 0; transform: translateY(8px); transition: .35s; }
+.pillbar.on { opacity: 1; transform: none; }
+.pillbar.fin i { display: none; } .pillbar.fin { padding-right: 16px; }
+.pillbar .n { flex: 1; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pillbar i { font-style: normal; padding: 8px 11px; border-radius: 999px; background: #eff3f4; color: #0f1419; font-size: 12px; white-space: nowrap; }
+.pillbar i.g { background: transparent; color: #e7e9ea; }
 
 /* faq */
-.faq { margin-top: 22px; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+.faqs { padding-top: 120px; }
+.faq { max-width: 640px; margin: 40px auto 0; padding: 6px; border-radius: 26px; background: var(--card2); border: 1px solid var(--line); }
+.faq details { border-radius: 20px; background: var(--card); }
+.faq details + details { margin-top: 6px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; font-size: 15.5px; font-weight: 500; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-weight: 400; font-size: 24px; line-height: 1; color: var(--muted); transition: transform .2s; }
+.faq summary::after { content: ""; width: 14px; height: 14px; flex: none; transition: transform .25s;
+  background: linear-gradient(currentColor, currentColor) center/14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center/1.5px 14px no-repeat; }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { margin: -6px 0 20px; color: var(--muted); font-size: 16px; }
+.faq details p { margin: -4px 0 0; padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
 
-/* cta + footer */
-.final { text-align: center; padding: 96px 0 40px; }
-.final h2 { font-size: clamp(34px, 6vw, 52px); }
-.final p { color: var(--muted); font-size: 18px; margin: 14px 0 30px; }
-footer { border-top: 1px solid var(--line); margin-top: 56px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-top: 26px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
-footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
+.final { text-align: center; padding: 130px 0 110px; }
+.final p { max-width: 470px; margin: 20px auto 30px; color: var(--muted); font-size: 17px; }
 
-@media (max-width: 640px) {
-  .wrap { padding: 0 20px; }
-  .hero { padding-top: 48px; }
-  .tile.hero-tile, .tile.inset { padding: 18px 18px 0; }
-  .tile.center { padding: 18px; }
-  .notes { grid-template-columns: 1fr; }
-  .private { padding: 28px; } .private ul { grid-template-columns: 1fr; }
-  .navlink { display: none; }
+footer.ft { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 18px; padding: 16px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); }
+footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
+.by { display: flex; align-items: center; gap: 8px; }
+.by .me { width: 22px; height: 22px; border-radius: 50%; background: var(--btn); color: var(--btn-fg); display: grid; place-items: center; font: 700 11px/1 Inter, sans-serif; }
+
+@media (max-width: 860px) {
+  .row2, .row3, .wide { grid-template-columns: 1fr; }
+  .wide .demo { border-left: 0; border-top: 1px solid var(--line); }
+  .stage { padding: 26px 14px 0; border-radius: 20px; }
+  .win .url { padding: 0 24px; transform: none; }
+  header.top nav a.l { display: none; }
+  .tabs button { padding: 0 11px; font-size: 13px; }
+  .tabs button svg { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
-<script>
-  // Theme before paint: saved choice, else the system setting.
-  (function () {
-    var t = null; try { t = localStorage.getItem('ck-theme'); } catch (e) {}
-    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
-  })();
-</script>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
-  <symbol id="i-chrome" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 6.93 4H12a4 4 0 0 0-3.86 2.96L5.7 6.75A7.98 7.98 0 0 1 12 4zM4 12c0-1.3.31-2.53.86-3.62l3.47 6.01A4 4 0 0 0 12 16a4 4 0 0 0 .88-.1l-2.44 4.24A8 8 0 0 1 4 12zm8 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm.97 5.94 3.48-6.03A4 4 0 0 0 16 10h3.74A8 8 0 0 1 12.97 19.94z"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path fill="currentColor" d="M1.75 10a8 8 0 0 1 8-8h4.37a8.13 8.13 0 0 1 3.93 15.24L10 21.7V18h-.07a8 8 0 0 1-8.18-8m2 0a6 6 0 0 0 6.14 6H12v2.3l5.09-2.8A6.13 6.13 0 0 0 14.12 4H9.75a6 6 0 0 0-6 6"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 24 24"><path fill="currentColor" d="M13.1 4q1.65-.01 2.71.06c.73.06 1.37.18 1.96.48a5 5 0 0 1 2.19 2.19 5 5 0 0 1 .48 1.96q.08 1.06.06 2.71v5.05l2.07-1.93 1.36 1.46-4.43 4.14-4.43-4.14 1.36-1.46 2.07 1.93V11.4c0-1.14 0-1.93-.05-2.55a3 3 0 0 0-.27-1.21 3 3 0 0 0-1.32-1.31 3 3 0 0 0-1.21-.28C15.03 6 14.24 6 13.1 6H11V4zM8.93 8.02 7.57 9.48 5.5 7.55v5.05c0 1.14 0 1.93.05 2.55.05.6.15.95.28 1.21a3 3 0 0 0 1.31 1.31c.26.14.61.23 1.22.28s1.4.05 2.54.05H13v2h-2.1q-1.64.02-2.7-.06a5 5 0 0 1-1.97-.48 5 5 0 0 1-2.18-2.19 5 5 0 0 1-.49-1.96q-.08-1.06-.06-2.7V7.54L1.43 9.48.07 8.02 4.5 3.88z"/></symbol>
+  <symbol id="i-like" viewBox="0 0 24 24"><path fill="currentColor" d="M17.06 3a5.7 5.7 0 0 1 4.81 3.16c.94 1.9.89 4.36-.54 6.98-1.42 2.61-4.2 5.4-8.83 8.09l-.5.29-.5-.3c-4.62-2.68-7.4-5.47-8.83-8.08S1.2 8.05 2.13 6.16a5.7 5.7 0 0 1 4.8-3.15c1.75-.09 3.56.6 5.07 2.15a6.6 6.6 0 0 1 5.06-2.15m-.1 2c-1.3-.06-2.86.55-4.15 2.3L12 8.4l-.81-1.1C9.9 5.55 8.35 4.94 7.04 5a3.7 3.7 0 0 0-3.12 2.05c-.6 1.2-.67 2.97.5 5.14 1.15 2.1 3.47 4.53 7.58 7 4.1-2.47 6.43-4.9 7.57-7 1.18-2.17 1.1-3.94.5-5.14A3.7 3.7 0 0 0 16.98 5"/></symbol>
+  <symbol id="i-views" viewBox="0 0 24 24"><path fill="currentColor" d="M8.75 21V3h2v18zM18 21V8.5h2V21zM4 21l.004-10h2L6 21zm9.248 0v-7h2v7z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path fill="currentColor" d="M18.5 7c0-.72 0-1.2-.03-1.56a2 2 0 0 0-.13-.62 1.5 1.5 0 0 0-.66-.66c-.1-.05-.26-.1-.62-.13S16.22 4 15.5 4h-7c-.72 0-1.2 0-1.56.03s-.52.08-.62.13a1.5 1.5 0 0 0-.66.66c-.05.1-.1.26-.13.62-.03.37-.03.84-.03 1.56v11.33l6.5-3.46 6.5 3.46zm2 14.67L12 17.13l-8.5 4.54V7q-.01-1.03.04-1.72c.04-.48.12-.94.34-1.37a3.5 3.5 0 0 1 1.53-1.53c.43-.22.89-.3 1.37-.34q.7-.05 1.72-.04h7q1.02-.01 1.72.04c.48.04.94.12 1.37.34.66.34 1.2.87 1.53 1.53.22.43.3.89.34 1.37q.05.7.04 1.72z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M5 16c0 .72 0 1.2.03 1.56s.08.52.13.62q.23.43.66.66c.1.05.26.1.62.13.37.03.84.03 1.56.03h8c.72 0 1.2 0 1.56-.03s.52-.08.62-.13q.43-.23.66-.66c.05-.1.1-.26.13-.62.03-.37.03-.84.03-1.56v-2h2v2q.01 1.02-.04 1.72a4 4 0 0 1-.34 1.37 3.5 3.5 0 0 1-1.53 1.53c-.43.22-.89.3-1.37.34q-.7.05-1.72.04H8q-1.03.01-1.72-.04a4 4 0 0 1-1.37-.34 3.5 3.5 0 0 1-1.53-1.53 4 4 0 0 1-.34-1.37Q2.99 17.02 3 16v-2h2zM17.7 8.04l-1.4 1.42-3.3-3.3V16h-2V6.16l-3.3 3.3-1.4-1.42 5.7-5.7z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="currentColor" d="M12 16.5 6.3 10.8l1.42-1.42L11 12.68V2h2v10.68l3.3-3.3 1.4 1.42zM21 15v3.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5V15h2v3.5c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5V15z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.64 18.95 4.09 14.1l1.32-1.5 3.95 3.45 8.46-10.94 1.58 1.22z"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 22 22"><path fill="#1d9bf0" d="M20.4 11c0-1.3-.8-2.4-1.9-2.9.4-1.2.2-2.6-.7-3.5-.9-.9-2.3-1.2-3.5-.7C13.8 2.8 12.6 2 11.3 2S8.8 2.8 8.3 3.9c-1.2-.5-2.6-.2-3.5.7-.9.9-1.2 2.3-.7 3.5C2.9 8.6 2.1 9.7 2.1 11s.8 2.4 1.9 2.9c-.4 1.2-.2 2.6.7 3.5.9.9 2.3 1.2 3.5.7.5 1.1 1.7 1.9 3 1.9s2.5-.8 3-1.9c1.2.5 2.6.2 3.5-.7.9-.9 1.2-2.3.7-3.5 1.2-.5 2-1.6 2-2.9z"/><path fill="#fff" d="M9.6 15.2 6.4 12l1.3-1.3 1.9 1.9 4.7-4.8 1.3 1.3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+  <symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M12 8.7h8.6M9.1 13.7 4.8 6.3M14.9 13.7l-4.3 7.4"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 2h11A2.5 2.5 0 0 1 20 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zm3.5 6.2v7.6l6-3.8z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.24-8 5v2h16v-2c0-2.76-3.6-5-8-5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 22 44"><g fill="currentColor"><path d="M19 43C9 39 3 30 3.5 18l1.6.1C4.8 29 10 37.2 19.6 41.4z"/><ellipse cx="6" cy="34" rx="2.2" ry="5" transform="rotate(-40 6 34)"/><ellipse cx="3.2" cy="25" rx="2" ry="4.6" transform="rotate(-15 3.2 25)"/><ellipse cx="3.4" cy="16" rx="1.9" ry="4.3" transform="rotate(10 3.4 16)"/><ellipse cx="6" cy="8" rx="1.8" ry="4" transform="rotate(30 6 8)"/><ellipse cx="10.5" cy="38" rx="2" ry="4.4" transform="rotate(-70 10.5 38)"/></g></symbol>
 </svg>
 
-<nav id="nav">
-  <div class="wrap">
+<div class="page">
+  <header class="top">
     <a class="logo" href="#"><img src="icon.png" alt="">Chirpkit</a>
     <span class="grow"></span>
-    <a class="navlink" href="#features">Features</a>
-    <a class="navlink" href="#install">Install</a>
-    <a class="navlink" href="#faq">FAQ</a>
-    <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg><use href="#i-moon"/></svg></button>
-    <a class="btn ghost small" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>GitHub</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <header class="hero">
-    <span class="pill"><span class="x"><svg><use href="#i-x"/></svg></span>Free Chrome extension for X · Open source</span>
-    <h1>Views are back.<br><span class="dim">Ads are gone.</span></h1>
-    <p class="lede">X quietly hid how many people see each post. <b>Chirpkit</b> puts the view count back where it was, hides ads and paid partnerships on any plan, and adds the tools X never shipped: video downloads, post images, bookmark export and where an account is based.</p>
-    <div class="ctas">
-      <a class="btn primary" href="#install"><svg><use href="#i-chrome"/></svg>Chrome Web Store <span class="soon">Soon</span></a>
-      <a class="btn ghost" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>Install from GitHub</a>
-    </div>
-    <ul class="checks">
-      <li><svg><use href="#i-check"/></svg>Free forever</li>
-      <li><svg><use href="#i-check"/></svg>No account, no tracking</li>
-      <li><svg><use href="#i-check"/></svg>Works on any X plan</li>
-    </ul>
-    <div class="tile hero-tile t1">
-      <video src="media/views.mp4" poster="media/views.jpg" autoplay muted loop playsinline preload="auto" aria-label="Scrolling an X feed with view counts shown after likes"></video>
-    </div>
+    <nav>
+      <a class="l" href="#features">Features</a>
+      <a class="l" href="#faq">FAQ</a>
+      <a class="l" href="https://github.com/Mukundkapoor26/chirpkit">GitHub</a>
+      <a class="btn sm" href="#get"><svg><use href="#i-chrome"/></svg>Add to Chrome</a>
+    </nav>
   </header>
 
-  <div id="features"></div>
+  <section class="hero">
+    <h1 class="disp">See view counts on X.<br>Hide every ad.</h1>
+    <p class="sub">Chirpkit is a free Chrome extension for X (Twitter). It brings back the view count on every post, hides ads and paid partnerships, and downloads any video in one click.</p>
+    <div class="cta" id="get"><a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-chrome"/></svg>Add to Chrome</a></div>
+    <p class="note">Coming soon to the Chrome Web Store. <b>Totally free</b> and open source.</p>
 
-  <section class="feat">
-    <p class="eyebrow">01 · View counts</p>
-    <h2>See who actually saw it.</h2>
-    <p class="copy">The bar-chart count returns to every post in your feed, on profiles, replies and the post page. It sits <b>right after likes</b>, in X's own style, so it looks like it never left. It works on photo, GIF and video posts too, even on a fresh page load.</p>
-  </section>
+    <div class="tabs" role="tablist" aria-label="Where you use it">
+      <button role="tab" aria-selected="true"><svg><use href="#i-feed"/></svg>In your feed</button>
+      <button role="tab" aria-selected="false"><svg><use href="#i-play"/></svg>On a video</button>
+      <button role="tab" aria-selected="false"><svg><use href="#i-user"/></svg>On a profile</button>
+    </div>
+    <div class="stage">
+      <div class="dots"></div><div class="dots b"></div>
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span class="url"><svg><use href="#i-lock"/></svg>x.com</span></div>
+        <video class="on" src="media/views.mp4" poster="media/views.jpg" muted loop playsinline autoplay preload="auto" aria-label="Scrolling an X feed with view counts after likes"></video>
+        <video src="media/download.mp4" poster="media/download.jpg" muted loop playsinline preload="none" aria-label="Downloading a video from a post"></video>
+        <video src="media/country.mp4" poster="media/country.jpg" muted loop playsinline preload="none" aria-label="A profile with country flags next to the handle"></video>
+      </div>
+    </div>
+    <p class="caption" id="caption">Your feed, the way it was. Every post shows its views again, right after likes.</p>
 
-  <section class="feat">
-    <p class="eyebrow">02 · Ads and paid partnerships</p>
-    <h2>A cleaner feed, on any plan.</h2>
-    <p class="copy">Promoted posts are removed before they reach your screen, whether you pay for X or not. Flip one more switch and <b>paid partnerships</b> fold into a thin strip. Nothing jumps or leaves a blank gap, and <b>Show</b> brings a post back if you're curious.</p>
-    <div class="tile inset t2"><video src="media/paid.mp4" poster="media/paid.jpg" autoplay muted loop playsinline preload="none" aria-label="A paid partnership folded into a strip, then shown and hidden again"></video></div>
-  </section>
-
-  <section class="feat">
-    <p class="eyebrow">03 · Video download</p>
-    <h2>Save any video in one click.</h2>
-    <p class="copy">A download button appears next to Share on every post with a video or GIF. It grabs <b>the best-quality MP4</b> X has, straight from X, and names it after the account and post so your Downloads folder stays tidy.</p>
-    <div class="tile inset t3"><video src="media/download.mp4" poster="media/download.jpg" autoplay muted loop playsinline preload="none" aria-label="Clicking the download button on a video post"></video></div>
-  </section>
-
-  <section class="feat">
-    <p class="eyebrow">04 · Save as image</p>
-    <h2>Any post, as a crisp image.</h2>
-    <p class="copy">Turn a post into a clean card that looks exactly like X: the name and badge, the text, photos at their real shape, the quoted post, and the date line with views. Pick <b>light, dim or dark</b>, then copy it or download a sharp 2x PNG.</p>
-    <div class="tile center wide t4"><video src="media/card.mp4" poster="media/card.jpg" autoplay muted loop playsinline preload="none" aria-label="Opening the save as image dialog and switching between light, dim and dark"></video></div>
-  </section>
-
-  <section class="feat">
-    <p class="eyebrow">05 · Bookmark export</p>
-    <h2>Your bookmarks, out of X.</h2>
-    <p class="copy">Export the last 20, 100, 500 or <b>all</b> of your bookmarks as CSV, Markdown or JSON, with the text, author, date, stats and media links. Save early or cancel at any time. Great for Notion, Obsidian, a spreadsheet or your AI tools.</p>
-    <div class="tile center t5">
-      <video class="only-light" src="media/export-light.mp4" poster="media/export-light.jpg" autoplay muted loop playsinline preload="none" aria-label="Choosing how many bookmarks and exporting as CSV"></video>
-      <video class="only-dark" src="media/export-dark.mp4" poster="media/export-dark.jpg" autoplay muted loop playsinline preload="none" aria-label="Choosing how many bookmarks and exporting as CSV"></video>
+    <div class="badge">
+      <svg><use href="#i-leaf"/></svg>
+      <div><b>Free and open source</b><span>MIT licence · code on GitHub</span></div>
+      <svg class="r"><use href="#i-leaf"/></svg>
     </div>
   </section>
 
-  <section class="feat">
-    <p class="eyebrow">06 · Account country</p>
-    <h2>Know where an account is based.</h2>
-    <p class="copy">A small flag appears next to the @handle, taken from X's own <b>"Account based in"</b> info. It's handy for spotting engagement farms and accounts that aren't what they say. Flags fill in as you browse and are remembered for 30 days.</p>
-    <div class="tile inset t6"><video src="media/country.mp4" poster="media/country.jpg" autoplay muted loop playsinline preload="none" aria-label="Posts showing a country flag next to the handle"></video></div>
-    <ul class="notes">
-      <li><b>Every switch is live</b>Turn any feature on or off in the popup and your open X tab updates instantly.</li>
-      <li><b>Feels native</b>Same icons, spacing and colours as X, in light, dim and dark.</li>
-      <li><b>Tiny and fast</b>No frameworks and no background pages. It only runs on x.com.</li>
-    </ul>
+  <section class="feats" id="features">
+    <h2 class="disp">Everything X took away.</h2>
+
+    <div class="grid row2">
+      <div class="card" data-demo="views">
+        <div class="demo">
+          <div class="tw">
+            <div class="av" style="background:#7c5cff">AM</div>
+            <div class="tb">
+              <div class="th"><b>Ava Moreno</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@avabuilds · 2h</span></div>
+              <p class="t">Shipped a tiny side project this weekend. 40 lines of code, zero dependencies, and it already saves me an hour a day.</p>
+              <div class="bar">
+                <span class="act"><svg><use href="#i-reply"/></svg>48</span>
+                <span class="act"><svg><use href="#i-repost"/></svg>112</span>
+                <span class="act"><svg><use href="#i-like"/></svg>1.9K</span>
+                <span class="act views"><svg><use href="#i-views"/></svg><span class="vc">0</span></span>
+                <span class="rt"><span class="act"><svg><use href="#i-bookmark"/></svg></span><span class="act"><svg><use href="#i-share"/></svg></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="tw solo">
+            <div class="av" style="background:#f26b3a">LP</div>
+            <div class="tb">
+              <div class="th"><b>Leo Park</b><span class="h">@leopark · 4h</span></div>
+              <p class="t">Morning routine that actually stuck: phone in another room, one page of notes, then work.</p>
+            </div>
+          </div>
+        </div>
+        <div class="txt"><h3>View counts, back where they were</h3><p>The view count returns to every post, right after likes, in X's own style. Feed, profiles, replies, photos and GIFs.</p></div>
+      </div>
+
+      <div class="card" data-demo="ads">
+        <div class="demo">
+          <div class="tw solo">
+            <div class="av" style="background:#14a37f">MS</div>
+            <div class="tb">
+              <div class="th"><b>Mia Santos</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@miasantos · 41m</span></div>
+              <p class="t">Reading list for the week is up. Short, sharp and mostly about design systems.</p>
+            </div>
+          </div>
+          <div class="adwrap"><div>
+            <div class="tw solo">
+              <div class="av" style="background:#e0a100">BC</div>
+              <div class="tb">
+                <div class="th"><b>BrandCo</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@brandco</span><span class="grow"></span><span class="adtag">Ad</span></div>
+                <p class="t">Limited offer: upgrade your workflow today. Tap to learn more.</p>
+              </div>
+            </div>
+          </div></div>
+          <div class="strip"><span>Ad hidden</span><b>Show</b></div>
+          <div class="tw solo" style="margin-top:8px">
+            <div class="av" style="background:#2f80ed">NK</div>
+            <div class="tb">
+              <div class="th"><b>Noah Kim</b><span class="h">@noahfilms · 1h</span></div>
+              <p class="t">Timelapse from the ridge this morning. Worth the 4am alarm.</p>
+            </div>
+          </div>
+        </div>
+        <div class="txt"><h3>No ads, on any plan</h3><p>Promoted posts are gone before they load. Paid partnerships fold into a thin strip you can open, so nothing jumps and there are no blank gaps.</p></div>
+      </div>
+    </div>
+
+    <div class="grid row3">
+      <div class="card" data-demo="download">
+        <div class="demo nofade">
+          <div class="tw">
+            <div class="av" style="background:#2f80ed">NK</div>
+            <div class="tb">
+              <div class="th"><b>Noah Kim</b><span class="h">@noahfilms · 5h</span></div>
+              <div class="media"><div class="play"></div><span class="dur">0:42</span></div>
+              <div class="bar">
+                <span class="act"><svg><use href="#i-reply"/></svg>64</span>
+                <span class="act"><svg><use href="#i-like"/></svg>4.2K</span>
+                <span class="act"><svg><use href="#i-views"/></svg>318K</span>
+                <span class="act dl"><svg><use href="#i-dl"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="toast">Saved noahfilms.mp4</div>
+        </div>
+        <div class="txt"><h3>Download any video</h3><p>A button next to Share saves the best-quality MP4 of any video or GIF.</p></div>
+      </div>
+
+      <div class="card" data-demo="image">
+        <div class="demo nofade">
+          <div class="imgcard th-light">
+            <div class="who"><div class="av" style="background:#7c5cff;width:32px;height:32px;font-size:11px">AM</div>
+              <div><div class="th"><b>Ava Moreno</b><svg class="vb"><use href="#i-badge"/></svg></div><span class="h">@avabuilds</span></div>
+              <svg class="xl"><use href="#i-x"/></svg></div>
+            <p>Good tools disappear. You only notice them when they're gone.</p>
+            <div class="meta"><span>9:41 AM · Dec 15, 2026 · </span><b>98.1K</b> <span>Views</span></div>
+          </div>
+          <div class="seg"><span class="on">Light</span><span>Dim</span><span>Dark</span></div>
+        </div>
+        <div class="txt"><h3>Save posts as images</h3><p>A clean card that looks exactly like X. Copy it or download a sharp PNG.</p></div>
+      </div>
+
+      <div class="card" data-demo="country">
+        <div class="demo">
+          <div class="tw solo"><div class="av" style="background:#e94b7a">JR</div><div class="tb"><div class="th"><b>Jade Rivera</b><span class="h">@jaderivera</span><span class="flag">🇺🇸</span></div><p class="t">Shipping beats planning. Every time.</p></div></div>
+          <div class="tw solo"><div class="av" style="background:#14a37f">AK</div><div class="tb"><div class="th"><b>Arjun Mehta</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@arjunm</span><span class="flag">🇮🇳</span></div><p class="t">The best growth hack is a product people talk about.</p></div></div>
+          <div class="tw solo"><div class="av" style="background:#e0a100">LM</div><div class="tb"><div class="th"><b>Lena Müller</b><span class="h">@lenam</span><span class="flag">🇩🇪</span></div><p class="t">Hot take: most meetings should be docs.</p></div></div>
+        </div>
+        <div class="txt"><h3>See where accounts are based</h3><p>A flag by the @handle, from X's own "Account based in" info.</p></div>
+      </div>
+    </div>
+
+    <div class="card wide" data-demo="export">
+      <div class="txt"><h3>Export your bookmarks</h3><p>Take the last 20, 100, 500 or all of them out of X as CSV, Markdown or JSON, with text, author, date, stats and media links. Save early or cancel any time.</p></div>
+      <div class="demo">
+        <div class="exp">
+          <div class="lim"><span>20</span><span class="on">100</span><span>500</span><span>All</span></div>
+          <div class="fmt"><span>CSV</span><span>MD</span><span>JSON</span></div>
+          <div class="pillbar"><span class="n">Exporting… 0 / 100</span><i>Save now</i><i class="g">Cancel</i></div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <div class="private">
-    <h2>Private by design.</h2>
-    <p>Chirpkit has no server. Everything happens in your browser, on x.com, using X's own data. The code is open for anyone to read.</p>
-    <ul>
-      <li><svg><use href="#i-check"/></svg>No analytics, tracking or ads</li>
-      <li><svg><use href="#i-check"/></svg>No sign-up or account</li>
-      <li><svg><use href="#i-check"/></svg>Never sees your password</li>
-      <li><svg><use href="#i-check"/></svg>Only two permissions: storage and downloads</li>
-    </ul>
-  </div>
-
-  <section id="install">
-    <p class="eyebrow">Install</p>
-    <h2>Get it in a minute.</h2>
-    <p class="copy" style="color:var(--muted);font-size:18px;margin:14px 0 0">Chirpkit is on its way to the Chrome Web Store. Until then, install it straight from GitHub:</p>
-    <ol class="steps">
-      <li><span>Download the code from <a href="https://github.com/Mukundkapoor26/chirpkit/archive/refs/heads/main.zip">GitHub</a> and unzip it.</span></li>
-      <li><span>Open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</span></li>
-      <li><span>Click <b>Load unpacked</b>, pick the unzipped folder, then refresh x.com.</span></li>
-    </ol>
-  </section>
-
-  <section id="faq">
-    <p class="eyebrow">FAQ</p>
-    <h2>Questions, answered.</h2>
+  <section class="faqs" id="faq">
+    <h2 class="disp">Questions</h2>
     <div class="faq">
-      <details><summary>Why did X hide view counts?</summary><p>In December 2026 X stopped showing the view count on posts in the web app. The number is still sent to your browser with each post, so Chirpkit reads it and shows it again in the same place.</p></details>
-      <details><summary>Does hiding ads work without X Premium?</summary><p>Yes. Promoted posts are removed from the timeline data before X draws them, so it works on the free plan and every paid plan.</p></details>
-      <details><summary>What is a paid partnership?</summary><p>A post the author marked as paid promotion. When the switch is on, those posts fold into a thin strip you can open with Show.</p></details>
-      <details><summary>Why do country flags appear slowly?</summary><p>X only allows about 50 "About this account" lookups every 15 minutes. Chirpkit looks up the accounts on your screen first and remembers each answer for 30 days, so flags fill in as you browse.</p></details>
-      <details><summary>Where do videos and exports go?</summary><p>Videos save to your Downloads folder in a Chirpkit folder. Bookmark exports download as a single CSV, Markdown or JSON file.</p></details>
-      <details><summary>Is it safe? What data does it collect?</summary><p>None. There's no server and no tracking. Settings and the country cache stay in your browser. Read the <a href="https://github.com/Mukundkapoor26/chirpkit/blob/main/PRIVACY.md">privacy policy</a> or the code itself.</p></details>
-      <details><summary>Does it work in Edge, Brave or Arc?</summary><p>Yes. Any Chromium browser that installs Chrome extensions can run it.</p></details>
-      <details><summary>Is Chirpkit made by X?</summary><p>No. It's an independent open-source project and isn't affiliated with or endorsed by X Corp.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. Chirpkit is free and open source under the MIT licence. There's no paid plan, no account and no catch.</p></details>
+      <details><summary>Why did view counts disappear from X?</summary><p>X stopped showing the view count on posts in the web app. The number still comes to your browser with each post, so Chirpkit reads it and shows it again in the same place.</p></details>
+      <details><summary>Does it hide ads without X Premium?</summary><p>Yes. Promoted posts are removed before X draws them, on the free plan and every paid plan.</p></details>
+      <details><summary>When will it be on the Chrome Web Store?</summary><p>Very soon. Until then, download it from GitHub, open chrome://extensions, switch on Developer mode and click Load unpacked.</p></details>
+      <details><summary>Is my data safe?</summary><p>Chirpkit has no server and no tracking. Settings stay in your browser and it never sees your password. Read the <a href="https://github.com/Mukundkapoor26/chirpkit/blob/main/PRIVACY.md">privacy policy</a>.</p></details>
     </div>
   </section>
 
-  <div class="final">
-    <h2>Put the numbers back.</h2>
-    <p>Free, open source, and made for people who live on X.</p>
-    <div class="ctas">
-      <a class="btn primary" href="#install"><svg><use href="#i-chrome"/></svg>Chrome Web Store <span class="soon">Soon</span></a>
-      <a class="btn ghost" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>Star on GitHub</a>
-    </div>
-  </div>
-</main>
+  <section class="final">
+    <h2 class="disp">Free. Open source. No catch.</h2>
+    <p>A small tool that puts X back the way you liked it. Coming soon to the Chrome Web Store.</p>
+    <a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-chrome"/></svg>Add to Chrome</a>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <a class="logo" href="#" style="font-size:15px"><img src="icon.png" alt="" style="width:22px;height:22px;border-radius:6px">Chirpkit</a>
-    <span class="grow"></span>
+  <footer class="ft">
+    <span>© 2026 Chirpkit</span>
     <a href="https://github.com/Mukundkapoor26/chirpkit">GitHub</a>
     <a href="https://github.com/Mukundkapoor26/chirpkit/blob/main/PRIVACY.md">Privacy</a>
-    <a href="https://github.com/Mukundkapoor26/chirpkit/blob/main/LICENSE">MIT License</a>
     <span>Not affiliated with X Corp.</span>
-  </div>
-</footer>
+    <span class="grow"></span>
+    <a class="by" href="https://github.com/Mukundkapoor26"><span class="me">M</span>Built by Mukund</a>
+  </footer>
+</div>
 
 <script>
-  const root = document.documentElement;
-  const btn = document.getElementById('theme');
-  const icon = () => btn.querySelector('use').setAttribute('href', root.classList.contains('dark') ? '#i-sun' : '#i-moon');
-  icon();
-  btn.addEventListener('click', () => {
-    root.classList.toggle('dark');
-    try { localStorage.setItem('ck-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
-    icon();
-    document.querySelectorAll('video').forEach((v) => { if (v.offsetParent) v.play().catch(() => {}); });
+// hero tabs: each one plays a real recording
+const CAPS = [
+  'Your feed, the way it was. Every post shows its views again, right after likes.',
+  'On a video. Click the download button next to Share and the MP4 is saved.',
+  'On a profile. A flag by the @handle shows where the account is based.',
+];
+const tabs = [...document.querySelectorAll('.tabs button')];
+const vids = [...document.querySelectorAll('.win video')];
+tabs.forEach((t, i) => t.addEventListener('click', () => {
+  tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+  vids.forEach((v, j) => {
+    v.classList.toggle('on', i === j);
+    if (i === j) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
   });
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
-  // Load and play recordings as they come into view.
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: '200px' });
-  document.querySelectorAll('video').forEach((v) => io.observe(v));
+  document.getElementById('caption').textContent = CAPS[i];
+}));
+
+// working bento demos, each loops while on screen
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fmtK = (n) => (n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(Math.round(n)));
+const demos = {
+  async views(el) {
+    const v = el.querySelector('.views'); const c = el.querySelector('.vc');
+    v.classList.remove('on', 'hl'); c.textContent = '0'; await sleep(900);
+    v.classList.add('on', 'hl');
+    const t0 = performance.now(); const end = 214600;
+    await new Promise((res) => { const f = (n) => { const t = Math.min(1, (n - t0) / 1300); c.textContent = fmtK(end * (1 - Math.pow(1 - t, 3))); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    await sleep(900); v.classList.remove('hl'); await sleep(2600);
+  },
+  async ads(el) {
+    const w = el.querySelector('.adwrap'); const s = el.querySelector('.strip');
+    w.classList.remove('shut'); s.classList.remove('on'); await sleep(1600);
+    w.classList.add('shut'); s.classList.add('on'); await sleep(3400);
+  },
+  async download(el) {
+    const b = el.querySelector('.dl'); const t = el.querySelector('.toast'); const use = b.querySelector('use');
+    b.className = 'act dl'; use.setAttribute('href', '#i-dl'); t.classList.remove('on'); await sleep(1100);
+    b.classList.add('hot'); await sleep(450);
+    b.classList.remove('hot'); b.classList.add('done'); use.setAttribute('href', '#i-check'); t.classList.add('on'); await sleep(2400);
+    t.classList.remove('on'); await sleep(700);
+  },
+  async image(el) {
+    const card = el.querySelector('.imgcard'); const segs = [...el.querySelectorAll('.seg span')];
+    for (const [i, th] of ['light', 'dim', 'dark'].entries()) {
+      card.className = 'imgcard th-' + th; segs.forEach((s, j) => s.classList.toggle('on', i === j)); await sleep(1600);
+    }
+  },
+  async country(el) {
+    const flags = [...el.querySelectorAll('.flag')];
+    flags.forEach((f) => f.classList.remove('on')); await sleep(700);
+    for (const f of flags) { f.classList.add('on'); await sleep(550); }
+    await sleep(2600);
+  },
+  async export(el) {
+    const lim = [...el.querySelectorAll('.lim span')]; const fm = [...el.querySelectorAll('.fmt span')]; const p = el.querySelector('.pillbar'); const n = p.querySelector('.n');
+    fm.forEach((f) => f.classList.remove('on')); p.classList.remove('on', 'fin'); lim.forEach((s, i) => s.classList.toggle('on', i === 1));
+    await sleep(900); fm[0].classList.add('on'); await sleep(300); p.classList.add('on');
+    for (let k = 0; k <= 100; k += 4) { n.textContent = `Exporting… ${k} / 100`; await sleep(55); }
+    n.textContent = 'Saved 100 bookmarks to x-bookmarks.csv'; p.classList.add('fin'); await sleep(2200);
+  },
+};
+const running = new WeakSet();
+const io = new IntersectionObserver((entries) => entries.forEach(async (e) => {
+  const el = e.target; el.dataset.visible = e.isIntersecting ? '1' : '';
+  if (!e.isIntersecting || running.has(el)) return;
+  running.add(el);
+  while (el.dataset.visible) await demos[el.dataset.demo](el);
+  running.delete(el);
+}), { threshold: 0.35 });
+document.querySelectorAll('[data-demo]').forEach((el) => io.observe(el));
 </script>
 </body>
 </html>
