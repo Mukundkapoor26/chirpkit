@@ -16,7 +16,7 @@
   window.__xUtilityInjected = '1.1.0';
 
   const SETTINGS_KEY = 'x-utility-settings';
-  const DEFAULTS = { views: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
+  const DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
   const ORIGIN = location.origin;
 
   function settings() {
@@ -123,6 +123,7 @@
         quotes: c.quote_count ?? null,
         bookmarks: c.bookmark_count ?? null,
       },
+      bookmarked: typeof c.bookmarked === 'boolean' ? c.bookmarked : (t.legacy && typeof t.legacy.bookmarked === 'boolean' ? t.legacy.bookmarked : null),
       media: mediaOf(t),
     };
   }

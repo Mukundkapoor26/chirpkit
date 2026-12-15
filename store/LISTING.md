@@ -1,24 +1,25 @@
-# Chrome Web Store submission: Chirpkit 1.1.0
+# Chrome Web Store submission: Chirpkit 1.2.0
 
 Everything the developer console asks for, in order. Files are in this repo.
 
 ## 1. Package
 
-Upload `dist/chirpkit-1.1.0.zip` (Build → Package → Upload new package).
+Upload `dist/chirpkit-1.2.0.zip` (Build → Package → Upload new package).
 
 ## 2. Store listing
 
 **Title** (comes from the manifest): Chirpkit: View Counts, Ad Blocker & Video Downloader for X
 
-**Summary** (comes from the manifest): Brings back view counts on X, hides ads and paid partnerships, downloads videos, exports bookmarks and saves posts as images.
+**Summary** (comes from the manifest): View and bookmark counts back on X. Hides ads and paid partnerships, downloads videos, exports bookmarks, saves posts as images.
 
 **Description:**
 
 ```
-X hid view counts on the web. Chirpkit puts them back, right after likes, exactly where they used to be, and adds the tools X never shipped.
+X hid view counts on the web. Chirpkit puts them back, right after likes, exactly where they used to be, shows how many people bookmarked each post, and adds the tools X never shipped.
 
 WHAT IT DOES
 • View counts back on every post: feed, profiles, replies and the post page, including photo, GIF and video posts.
+• Bookmark counts. The bookmark button shows how many people saved the post, and updates when you bookmark it.
 • Hide ads on any plan. Promoted posts are removed before they show up.
 • Hide paid partnerships. Posts marked as paid promotion fold into a thin strip; click Show to open one.
 • Video download. A button next to Share saves the best-quality MP4 of any video or GIF.
@@ -30,6 +31,7 @@ Every feature has its own switch in the popup, and changes apply to your open X 
 
 PRIVATE BY DESIGN
 No server, no analytics, no tracking, no account. Everything runs in your browser on x.com. The code is open source: https://github.com/Mukundkapoor26/chirpkit
+Website: https://chirpkit.online
 
 Chirpkit is an independent project and is not affiliated with or endorsed by X Corp.
 ```
@@ -43,14 +45,15 @@ Chirpkit is an independent project and is not affiliated with or endorsed by X C
 - Small promo tile 440×280: `promo-small.png`
 - Marquee promo tile 1400×560: `promo-marquee.png`
 
-**Official URL / Homepage:** https://github.com/Mukundkapoor26/chirpkit (switch to the landing page once the domain is live)
+**Homepage URL:** https://chirpkit.online
+**Official URL:** leave as None (it only lists domains verified in Google Search Console; add chirpkit.online there later if you want the "verified publisher" link)
 **Support URL:** https://github.com/Mukundkapoor26/chirpkit/issues
 
 ## 3. Privacy practices
 
 **Single purpose:**
 ```
-Chirpkit improves the X (x.com) website: it restores view counts on posts and adds related reading and saving tools (hide ads and paid partnerships, download videos, save a post as an image, export bookmarks, show the account's country), each with its own switch.
+Chirpkit improves the X (x.com) website: it restores view and bookmark counts on posts and adds related reading and saving tools (hide ads and paid partnerships, download videos, save a post as an image, export bookmarks, show the account's country), each with its own switch.
 ```
 
 **Permission justifications:**
@@ -64,7 +67,7 @@ Chirpkit improves the X (x.com) website: it restores view counts on posts and ad
 
 Tick all three certifications (no selling data, no unrelated use, no creditworthiness use).
 
-**Privacy policy URL:** https://github.com/Mukundkapoor26/chirpkit/blob/main/PRIVACY.md
+**Privacy policy URL:** https://chirpkit.online/privacy
 
 ## 4. Distribution
 

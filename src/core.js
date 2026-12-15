@@ -5,7 +5,7 @@
 
   XU.VERSION = '1.1.0';
   XU.SETTINGS_KEY = 'x-utility-settings';
-  XU.DEFAULTS = { views: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
+  XU.DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
   XU.settings = { ...XU.DEFAULTS };
   try { XU.settings = { ...XU.DEFAULTS, ...JSON.parse(localStorage.getItem(XU.SETTINGS_KEY) || '{}') }; } catch { /* ignore */ }
 

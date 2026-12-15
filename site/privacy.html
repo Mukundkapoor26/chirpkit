@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Chirpkit</title>
+<meta name="description" content="Chirpkit collects nothing. No server, no analytics, no tracking. Here is exactly what the extension does on your device.">
+<link rel="canonical" href="https://chirpkit.online/privacy">
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0a0a0a; --fg:#fafafa; --muted:#a1a1a1; --line:#262626; --blue:#1d9bf0; }
+@media (prefers-color-scheme: light) { :root { --bg:#fafafa; --fg:#0a0a0a; --muted:#5c5c5c; --line:#e3e3e3; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 Inter,system-ui,sans-serif; letter-spacing:-.011em; -webkit-font-smoothing:antialiased; }
+header, main, footer { max-width:720px; margin:0 auto; padding:0 24px; }
+header { display:flex; align-items:center; gap:10px; height:72px; }
+header a { display:flex; align-items:center; gap:10px; color:var(--fg); text-decoration:none; font:600 17px 'Inter Tight',Inter,sans-serif; letter-spacing:-.03em; }
+header img { width:28px; height:28px; border-radius:7px; }
+main { padding-top:40px; padding-bottom:64px; }
+h1 { font:600 44px/1.05 'Inter Tight',Inter,sans-serif; letter-spacing:-.045em; margin:0 0 6px; }
+h1 + p { color:var(--muted); margin:0 0 32px; }
+h2 { font:600 22px/1.2 'Inter Tight',Inter,sans-serif; letter-spacing:-.03em; margin:40px 0 10px; }
+p, li { color:var(--fg); } ul { padding-left:20px; } li { margin:8px 0; }
+a { color:var(--blue); } code { font:14px ui-monospace,Menlo,monospace; background:var(--line); padding:1px 6px; border-radius:6px; }
+footer { border-top:1px solid var(--line); padding-top:24px; padding-bottom:40px; color:var(--muted); font-size:14px; display:flex; gap:18px; flex-wrap:wrap; }
+footer a { color:var(--muted); text-decoration:none; } footer a:hover { color:var(--fg); }
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/icon.png" alt="">Chirpkit</a></header>
+<main>
+<h1>Privacy policy</h1>
+<p><em>Last updated: December 15, 2026</em></p>
+<p>Chirpkit is a browser extension that changes how x.com looks and adds a few tools to it. It is open source: every line of code is public on GitHub.</p>
+<h2>What it collects</h2>
+<p>Nothing. Chirpkit has no server, no analytics, no tracking and no ads. The developer never receives any data from you.</p>
+<h2>What it does with your data, on your device</h2>
+<ul>
+<li><b>Reads the data x.com already loads in your browser</b> (posts, view and bookmark counts, video links, ad and paid-partnership flags) so it can show views and bookmark counts, hide ads and add the download and image buttons.</li>
+<li><b>Makes requests to x.com on your behalf, using your existing x.com session</b>, only when you use these features:</li>
+<li><b>Account country:</b> looks up the "Account based in" country of authors on screen, using X's own "About this account" request. Results are cached on your device for up to 30 days.</li>
+<li><b>Bookmark export:</b> pages through your bookmarks using X's own bookmarks request and saves the file to your computer.</li>
+<li><b>Downloads video files</b> from X's video servers (video.twimg.com) when you click the download button.</li>
+<li><b>Stores your settings</b> with Chrome's storage (synced by Chrome if you use Chrome Sync) and the country cache in local storage.</li>
+</ul>
+<p>None of this data is sent anywhere other than x.com and X's own media servers, and nothing is shared with or sold to anyone.</p>
+<h2>Permissions</h2>
+<ul>
+<li><code>storage</code>: saves your switches and the country cache.</li>
+<li><code>downloads</code>: saves videos you choose to download.</li>
+<li>Access to <code>x.com</code> and <code>twitter.com</code>: needed to change those pages.</li>
+</ul>
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/Mukundkapoor26/chirpkit/issues">https://github.com/Mukundkapoor26/chirpkit/issues</a></p>
+<p>Chirpkit is not affiliated with, endorsed by or sponsored by X Corp.</p>
+</main>
+<footer><span>© 2026 Chirpkit</span><a href="/">Home</a><a href="https://github.com/Mukundkapoor26/chirpkit">GitHub</a><span>Not affiliated with X Corp.</span></footer>
+</body>
+</html>

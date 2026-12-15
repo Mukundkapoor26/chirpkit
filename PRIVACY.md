@@ -2,7 +2,7 @@
 
 _Last updated: December 15, 2026_
 
-Chirpkit is a browser extension that changes how x.com looks and adds a few tools to it. It is open source: every line of code is in this repository.
+Chirpkit is a browser extension that changes how x.com looks and adds a few tools to it. It is open source: every line of code is public on GitHub.
 
 ## What it collects
 
@@ -10,7 +10,7 @@ Nothing. Chirpkit has no server, no analytics, no tracking and no ads. The devel
 
 ## What it does with your data, on your device
 
-- **Reads the data x.com already loads in your browser** (posts, view counts, video links, ad and paid-partnership flags) so it can show views, hide ads and add the download and image buttons.
+- **Reads the data x.com already loads in your browser** (posts, view and bookmark counts, video links, ad and paid-partnership flags) so it can show views and bookmark counts, hide ads and add the download and image buttons.
 - **Makes requests to x.com on your behalf, using your existing x.com session**, only when you use these features:
   - **Account country:** looks up the "Account based in" country of authors on screen, using X's own "About this account" request. Results are cached on your device for up to 30 days.
   - **Bookmark export:** pages through your bookmarks using X's own bookmarks request and saves the file to your computer.

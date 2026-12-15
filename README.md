@@ -4,7 +4,8 @@
 
 <h1 align="center">Chirpkit</h1>
 
-<p align="center">The missing toolkit for X (Twitter): view counts back, no ads, video downloads, post images and bookmark export.</p>
+<p align="center"><a href="https://chirpkit.online">chirpkit.online</a></p>
+<p align="center">The missing toolkit for X (Twitter): view and bookmark counts back, no ads, video downloads, post images and bookmark export.</p>
 
 <p align="center">
   <img src="docs/action-bar.png" alt="Post action bar with the views count back next to likes, plus a download button" width="640">
@@ -13,6 +14,7 @@
 ## What it does
 
 - **Views are back.** X stopped showing view counts on posts. Chirpkit puts the 📊 views count back in its old spot, right after likes, on every post in every feed, on profiles and on the opened post. It uses X's own icon and styling, so it looks native.
+- **Bookmark counts.** The bookmark button shows how many people saved each post, in X's own style, and updates when you bookmark it.
 - **No ads.** Promoted posts are removed from your timelines, replies and search, whatever plan you're on.
 - **Hide paid partnerships.** Optionally hide posts that are marked as paid promotion.
 - **Video download.** Posts with a video or GIF (or a quoted one) get a download button next to Share. One click saves the highest-quality MP4 to `Downloads/Chirpkit/`.

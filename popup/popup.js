@@ -1,4 +1,4 @@
-const DEFAULTS = { views: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
+const DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
 
 document.getElementById('ver').textContent = 'v' + chrome.runtime.getManifest().version;
 

@@ -2,15 +2,16 @@
   "manifest_version": 3,
   "name": "Chirpkit: View Counts, Ad Blocker & Video Downloader for X",
   "short_name": "Chirpkit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minimum_chrome_version": "111",
-  "description": "Brings back view counts on X, hides ads and paid partnerships, downloads videos, exports bookmarks and saves posts as images.",
+  "description": "View and bookmark counts back on X. Hides ads and paid partnerships, downloads videos, exports bookmarks, saves posts as images.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "homepage_url": "https://chirpkit.online",
   "action": {
     "default_title": "Chirpkit",
     "default_popup": "popup/popup.html",

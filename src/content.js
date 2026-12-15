@@ -108,6 +108,59 @@
     if (t && t.post && XU.openCard) XU.openCard(id);
   }
 
+  // ---------------------------------------------------------------- bookmark count
+  // X's bookmark button is an icon-only pill. The count goes inside it, in the
+  // same markup X uses for the like count, and follows the button when you
+  // bookmark or unbookmark.
+  const BM_ICON_ONLY = ['w-9', 'justify-center', 'px-0'];
+  function bookmarkCount(group, t, on) {
+    const btn = group.querySelector('[data-engagement-action="bookmark"] button') ||
+      group.querySelector('button[aria-label="Bookmark"], button[aria-label="Bookmarked"], button[aria-label="Remove Bookmark"]');
+    if (!btn) return;
+    const pill = btn.querySelector('.x-engagement-pill');
+    if (!pill) return;
+    const own = pill.querySelector(':scope > [data-xu-bm]');
+    // X already shows a number here (some opened posts do): leave it alone.
+    const native = !own && pill.querySelector('.x-animated-count-visual');
+    const base = t && t.post && t.post.counts && t.post.counts.bookmarks;
+    if (!on || native || typeof base !== 'number') {
+      if (own) {
+        own.remove();
+        pill.classList.add(...BM_ICON_ONLY);
+        pill.classList.remove('px-2.5');
+      }
+      return;
+    }
+    const pressed = btn.getAttribute('aria-pressed') === 'true' || /^(Bookmarked|Remove)/.test(btn.getAttribute('aria-label') || '');
+    // What the count already includes: X's own flag, else the state when first seen.
+    if (!btn.hasAttribute('data-xu-bm-base')) {
+      const was = t.post.bookmarked;
+      btn.setAttribute('data-xu-bm-base', String(typeof was === 'boolean' ? was : pressed));
+    }
+    const wasIn = btn.getAttribute('data-xu-bm-base') === 'true';
+    const n = Math.max(0, base + (pressed ? 1 : 0) - (wasIn ? 1 : 0));
+    let wrap = own;
+    if (!wrap) {
+      wrap = el('span', 'inline-flex overflow-hidden');
+      wrap.setAttribute('data-xu-bm', '');
+      const inner = el('span', 'inline-flex tabular-nums text-subtext2 ps-1');
+      const count = el('span', 'x-animated-count-visual');
+      count.dir = 'ltr';
+      inner.appendChild(count);
+      wrap.appendChild(inner);
+      pill.appendChild(wrap);
+    }
+    if (pill.classList.contains('w-9')) {
+      pill.classList.remove(...BM_ICON_ONLY);
+      pill.classList.add('px-2.5');
+    }
+    const count = wrap.querySelector('.x-animated-count-visual');
+    const text = n ? formatCount(n) : '';
+    if (count.textContent !== text) count.textContent = text;
+    const title = `${n.toLocaleString()} Bookmarks`;
+    if (btn.title !== title) btn.title = title;
+  }
+
   // ---------------------------------------------------------------- per action bar
   function processGroup(group) {
     const like = group.querySelector('[data-engagement-action="like"]');
@@ -130,6 +183,9 @@
       const label = `${views.toLocaleString()} Views`;
       if (btn.getAttribute('aria-label') !== label) { btn.setAttribute('aria-label', label); btn.title = label; }
     } else if (viewsSlot) viewsSlot.remove();
+
+    // Bookmarks
+    bookmarkCount(group, t, s.bookmarks);
 
     // Download
     let dl = group.querySelector('[data-xu-download]');

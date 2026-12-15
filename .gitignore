@@ -3,3 +3,4 @@
 store/*.html
 dist/
 .claude/
+.wrangler/
