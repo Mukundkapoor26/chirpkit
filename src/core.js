@@ -3,7 +3,7 @@
   'use strict';
   const XU = (window.XU = window.XU || {});
 
-  XU.VERSION = '1.1.0';
+  XU.VERSION = (() => { try { return chrome.runtime.getManifest().version; } catch { return ''; } })();
   XU.SETTINGS_KEY = 'x-utility-settings';
   XU.DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
   XU.settings = { ...XU.DEFAULTS };
@@ -40,8 +40,16 @@
         const prev = XU.tweets.get(id) || {};
         const next = data[id];
         // A lighter copy of a post must not wipe the richer one.
+        // X sends the same post several times (feed, replies, quotes), and some
+        // copies leave fields out: a missing count keeps the last one seen.
         const merged = { ...prev, ...next };
-        if (prev.post && next.post && !next.post.text && prev.post.text) merged.post = prev.post;
+        if (prev.post && next.post) {
+          const post = { ...prev.post, ...next.post, counts: { ...prev.post.counts } };
+          for (const k in next.post.counts) if (next.post.counts[k] != null) post.counts[k] = next.post.counts[k];
+          if (!next.post.text && prev.post.text) post.text = prev.post.text;
+          if (next.post.bookmarked == null) post.bookmarked = prev.post.bookmarked;
+          merged.post = post;
+        }
         XU.tweets.set(id, merged);
       }
       dataListeners.forEach((fn) => fn());

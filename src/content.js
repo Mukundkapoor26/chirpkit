@@ -133,6 +133,7 @@
         own.remove();
         pill.classList.add(...BM_ICON_ONLY);
         pill.classList.remove('px-2.5');
+        btn.removeAttribute('title');
       }
       return;
     }
