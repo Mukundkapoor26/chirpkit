@@ -215,6 +215,47 @@ h2 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0; text-align
 .pillbar i.g { background: transparent; color: #e7e9ea; }
 .wide .demo { background: transparent; }
 .pillbar.fin i { display: none; } .pillbar.fin { padding-right: 16px; }
+/* bento v2: framed X panels, no zoom */
+.feats .card .demo { position: relative; height: 330px; padding: 28px 28px 0; background: transparent; border-bottom: 1px solid var(--line); }
+.feats .card .demo::after { height: 36px; z-index: 3; }
+.scene { height: 100%; overflow: hidden; border: 1px solid var(--x-line); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--x-bg);
+  transform: none !important; transition: none; box-shadow: 0 30px 60px -34px rgba(0,0,0,.6); }
+.scene .post:last-child { border-bottom: 0; }
+.xbar .vw.hl { background: rgba(29,155,240,.12); color: var(--blue); }
+.xstrip { background: var(--x-bg); }
+.stagec { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 28px !important; }
+.stagec::after { display: none; }
+.stagec .xtoast { top: 18px; }
+.pc { width: min(100%, 330px); padding: 14px 15px 8px; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); border: 1px solid transparent; text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.pc.light { border-color: #e6e6e6; }
+.pc .ph .pic { width: 38px; height: 38px; }
+.pc .ph b { font-size: 14.5px; } .pc .ph b svg { width: 15px; height: 15px; }
+.pc .ph span { font-size: 13px; }
+.pc .ph .xl { width: 17px; height: 17px; }
+.pc p { font-size: 14px; line-height: 1.38; margin-top: 9px; color: inherit; }
+.pc .mg { height: 78px; border-radius: 12px; margin-top: 10px; }
+.pc .mt { font-size: 12.5px; margin-top: 10px; padding-bottom: 9px; }
+.pc .ic { font-size: 12px; padding-top: 8px; } .pc .ic svg { width: 15px; height: 15px; }
+.ctrl { display: flex; align-items: center; gap: 8px; }
+.ctrl .sg { display: flex; padding: 3px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); }
+.ctrl .sg span { padding: 7px 12px; border-radius: 999px; font: 600 12.5px/1 Inter, sans-serif; color: var(--muted); transition: .25s; }
+.ctrl .sg span.on { background: var(--btn); color: var(--btn-fg); }
+.ctrl .bt { padding: 9px 14px; border-radius: 999px; background: var(--blue); color: #fff; font: 600 12.5px/1 Inter, sans-serif; }
+.pop { width: min(100%, 360px); max-width: none; padding: 16px; border-radius: 16px; background: var(--card2); border: 1px solid var(--line); box-shadow: 0 30px 60px -34px rgba(0,0,0,.55); }
+.pop .ph2 { align-items: center; margin-bottom: 14px; }
+.pop .ttl { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg) !important; font-size: 14px !important; }
+.pop .ttl img { width: 20px; height: 20px; border-radius: 6px; }
+.stagec .pillbar { width: min(100%, 360px); margin-top: 0; }
+.tip { z-index: 5; }
+@media (max-width: 860px) { .feats .card .demo { height: 300px; padding: 20px 16px 0; } .feats .card .stagec { height: auto; min-height: 300px; } }
+@media (max-width: 520px) {
+  .post { padding: 10px 12px 4px; gap: 10px; }
+  .post .pic { width: 34px; height: 34px; }
+  .xbar { margin: 4px -6px 0; } .xbar .a { padding: 0 4px; } .xbar .r .a:not([data-t]) { display: none; }
+  .ctrl { flex-wrap: wrap; justify-content: center; }
+}
+
 /* faq */
 .faqs { padding-top: 120px; }
 .faq { max-width: 640px; margin: 40px auto 0; padding: 6px; border-radius: 26px; background: var(--card2); border: 1px solid var(--line); }
@@ -315,19 +356,19 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
 
     <div class="grid row2">
       <div class="card" data-demo="views">
-        <div class="demo nofade">
+        <div class="demo">
           <div class="scene">
             <div class="post">
               <i class="pic sq" style="background-image:url(media/x/nasa.jpg)"></i>
               <div class="bd">
                 <div class="hd"><b>NASA</b><svg class="vb"><use href="#i-badge-gray"/></svg><span class="h">@NASA · Dec 8</span></div>
                 <div class="tx">Seven images. Hundreds of thousands of light-years in view. Take it all in.</div>
-                <div class="mg two" style="height:112px"><i style="background-image:url(media/x/roman1.jpg)"></i><i style="background-image:url(media/x/roman2.jpg)"></i></div>
+                <div class="mg two" style="height:132px"><i style="background-image:url(media/x/roman1.jpg)"></i><i style="background-image:url(media/x/roman2.jpg)"></i></div>
                 <div class="xbar">
                   <span class="a"><svg><use href="#i-reply"/></svg>2.1K</span>
                   <span class="a"><svg><use href="#i-repost"/></svg>25K</span>
                   <span class="a"><svg><use href="#i-like"/></svg>100K</span>
-                  <span class="a vw" data-t="views"><svg><use href="#i-views"/></svg><span class="n">0</span></span>
+                  <span class="a vw" data-t="views"><svg><use href="#i-views"/></svg><span class="n">9.3M</span></span>
                   <span class="r"><span class="a"><svg><use href="#i-bookmark"/></svg></span><span class="a"><svg><use href="#i-share"/></svg></span></span>
                 </div>
               </div>
@@ -348,6 +389,7 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
                 <div class="xbar"><span class="a"><svg><use href="#i-reply"/></svg>149</span><span class="a"><svg><use href="#i-repost"/></svg>165</span><span class="a"><svg><use href="#i-like"/></svg>1.9K</span><span class="a"><svg><use href="#i-views"/></svg>119K</span><span class="r"><span class="a"><svg><use href="#i-share"/></svg></span></span></div>
               </div>
             </div>
+            <div class="xstrip"><span>Paid partnership hidden</span><b data-t="show">Show</b></div>
             <div class="fold" data-t="fold"><div>
               <div class="post">
                 <i class="pic" style="background-image:url(media/x/nossy.jpg)"></i>
@@ -359,7 +401,6 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
                 </div>
               </div>
             </div></div>
-            <div class="fold shut" data-t="strip"><div><div class="xstrip"><span>Paid partnership hidden</span><b data-t="show">Show</b></div></div></div>
             <div class="post">
               <i class="pic" style="background-image:url(media/x/sundar.jpg)"></i>
               <div class="bd">
@@ -371,84 +412,68 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
         </div>
         <div class="txt"><h3>No ads or paid partnerships</h3><p>Promoted posts are gone before they load, on any plan. Paid partnerships fold into a thin strip you can open, so nothing jumps and there are no blank gaps.</p></div>
       </div>
-    </div>
 
-    <div class="grid row3">
       <div class="card" data-demo="download">
-        <div class="demo nofade">
+        <div class="demo">
           <div class="scene">
             <div class="post">
               <i class="pic" style="background-image:url(media/x/mkbhd.jpg)"></i>
               <div class="bd">
-                <div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD</span></div>
+                <div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD · Dec 10</span></div>
                 <div class="tx">10Gbps</div>
-                <div class="vid" style="height:132px;background-image:url(media/x/mkbhd-video.jpg)"></div>
+                <div class="vid" style="height:140px;background-image:url(media/x/mkbhd-video.jpg)"></div>
                 <div class="xbar">
                   <span class="a"><svg><use href="#i-reply"/></svg>811</span>
+                  <span class="a"><svg><use href="#i-repost"/></svg>2.8K</span>
                   <span class="a"><svg><use href="#i-like"/></svg>41K</span>
                   <span class="a"><svg><use href="#i-views"/></svg>5.5M</span>
-                  <span class="a" data-t="dl"><svg><use href="#i-dl"/></svg></span>
+                  <span class="r"><span class="a"><svg><use href="#i-bookmark"/></svg></span><span class="a" data-t="dl"><svg><use href="#i-dl"/></svg></span><span class="a"><svg><use href="#i-share"/></svg></span></span>
                 </div>
               </div>
             </div>
+            <div class="xtoast">Video saved to Downloads</div>
           </div>
-          <div class="xtoast">Video saved to Downloads</div>
         </div>
-        <div class="txt"><h3>Download any video</h3><p>A button next to Share saves the best-quality MP4 of any video or GIF.</p></div>
+        <div class="txt"><h3>Download any video</h3><p>A download button sits next to Share on every video and GIF. One click saves the best-quality MP4.</p></div>
       </div>
 
       <div class="card" data-demo="image">
-        <div class="demo nofade">
-          <div class="scene">
-            <div class="post">
-              <i class="pic sq" style="background-image:url(media/x/nasa.jpg)"></i>
-              <div class="bd">
-                <div class="hd"><b>NASA</b><svg class="vb"><use href="#i-badge-gray"/></svg><span class="h">@NASA · Dec 8</span></div>
-                <div class="tx">Seven images. Hundreds of thousands of light-years in view.</div>
-                <div class="mg two" style="height:96px"><i style="background-image:url(media/x/roman3.jpg)"></i><i style="background-image:url(media/x/roman4.jpg)"></i></div>
-                <div class="xbar"><span class="a"><svg><use href="#i-like"/></svg>100K</span><span class="a"><svg><use href="#i-views"/></svg>9.3M</span><span class="a" data-t="img"><svg><use href="#i-img"/></svg></span><span class="a"><svg><use href="#i-share"/></svg></span></div>
-              </div>
-            </div>
+        <div class="demo stagec">
+          <div class="pc dark">
+            <div class="ph"><i class="pic" style="background-image:url(media/x/nasa.jpg);border-radius:7px"></i><div><b>NASA <svg><use href="#i-badge-gray"/></svg></b><span>@NASA</span></div><svg class="xl"><use href="#i-x"/></svg></div>
+            <p>Seven images. Hundreds of thousands of light-years in view. Take it all in.</p>
+            <div class="mg"><i style="background-image:url(media/x/roman1.jpg)"></i><i style="background-image:url(media/x/roman2.jpg)"></i></div>
+            <div class="mt">2:01 AM · Dec 8, 2026 · <b>9.3M</b> Views</div>
+            <div class="ic"><span><svg><use href="#i-reply"/></svg>2.1K</span><span><svg><use href="#i-repost"/></svg>25K</span><span><svg><use href="#i-like"/></svg>100K</span><span><svg><use href="#i-bookmark"/></svg>18K</span></div>
           </div>
-          <div class="dlg">
-            <div class="pn">
-              <div class="tt"><span>Save as image</span><span>×</span></div>
-              <div class="pc dark">
-                <div class="ph"><i class="pic" style="background-image:url(media/x/nasa.jpg);border-radius:6px"></i><div><b>NASA <svg><use href="#i-badge-gray"/></svg></b><span>@NASA</span></div><svg class="xl"><use href="#i-x"/></svg></div>
-                <p>Seven images. Hundreds of thousands of light-years in view. Take it all in.</p>
-                <div class="mg"><i style="background-image:url(media/x/roman1.jpg)"></i><i style="background-image:url(media/x/roman2.jpg)"></i></div>
-                <div class="mt">2:01 AM · Dec 8, 2026 · <b>9.3M</b> Views</div>
-                <div class="ic"><span><svg><use href="#i-reply"/></svg>2.1K</span><span><svg><use href="#i-repost"/></svg>25K</span><span><svg><use href="#i-like"/></svg>100K</span><span><svg><use href="#i-bookmark"/></svg>18K</span></div>
-              </div>
-              <div class="row"><div class="sg"><span>Light</span><span>Dim</span><span class="on">Dark</span></div><span class="bt">Download</span></div>
-            </div>
-          </div>
+          <div class="ctrl"><div class="sg"><span>Light</span><span>Dim</span><span class="on">Dark</span></div><span class="bt">Download PNG</span></div>
+          <div class="xtoast">Image saved</div>
         </div>
-        <div class="txt"><h3>Save posts as images</h3><p>A clean card that looks exactly like X, in light, dim or dark. Copy it or download a sharp PNG.</p></div>
+        <div class="txt"><h3>Save posts as images</h3><p>Turn any post into a clean card that looks exactly like X, in light, dim or dark. Copy it or download a sharp PNG.</p></div>
       </div>
 
       <div class="card" data-demo="country">
-        <div class="demo nofade">
+        <div class="demo">
           <div class="scene">
-            <div class="post"><i class="pic" style="background-image:url(media/x/paulg.jpg)"></i><div class="bd"><div class="hd"><b>Paul Graham</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@paulg</span><span class="flag" data-c="United Kingdom">🇬🇧</span><span class="h">· Dec 14</span></div><div class="tx">Ron Conway has struck again. Thanks, Ron!</div></div></div>
-            <div class="post"><i class="pic" style="background-image:url(media/x/sundar.jpg)"></i><div class="bd"><div class="hd"><b>Sundar Pichai</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@sundarpichai</span><span class="flag" data-c="United States">🇺🇸</span></div><div class="tx">Great to meet PM @narendramodi at G20.</div></div></div>
-            <div class="post"><i class="pic" style="background-image:url(media/x/mkbhd.jpg)"></i><div class="bd"><div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD</span><span class="flag" data-c="United States">🇺🇸</span></div><div class="tx">10Gbps</div></div></div>
+            <div class="post"><i class="pic" style="background-image:url(media/x/paulg.jpg)"></i><div class="bd"><div class="hd"><b>Paul Graham</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@paulg</span><span class="flag" data-c="United Kingdom">🇬🇧</span><span class="h">· Dec 14</span></div><div class="tx">A hamper from Fortnum &amp; Mason appears, containing... Christmas tea. Ron Conway has struck again.</div></div></div>
+            <div class="post"><i class="pic" style="background-image:url(media/x/sundar.jpg)"></i><div class="bd"><div class="hd"><b>Sundar Pichai</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@sundarpichai</span><span class="flag" data-c="United States">🇺🇸</span><span class="h">· Dec 14</span></div><div class="tx">Great to meet PM <span class="at">@narendramodi</span> at G20.</div></div></div>
+            <div class="post"><i class="pic" style="background-image:url(media/x/mkbhd.jpg)"></i><div class="bd"><div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD</span><span class="flag" data-c="United States">🇺🇸</span><span class="h">· Dec 10</span></div><div class="tx">10Gbps</div></div></div>
+            <div class="tip">Account based in United Kingdom</div>
           </div>
-          <div class="tip">Account based in United Kingdom</div>
         </div>
-        <div class="txt"><h3>See where accounts are based</h3><p>A flag by the @handle, from X's own "Account based in" info.</p></div>
+        <div class="txt"><h3>See where accounts are based</h3><p>A flag next to the @handle, from X's own "Account based in" info, so you know who you're reading.</p></div>
       </div>
-    </div>
 
-    <div class="card wide" data-demo="export">
-      <div class="txt"><h3>Export your bookmarks</h3><p>Take the last 20, 100, 500 or all of them out of X as CSV, Markdown or JSON, with text, author, date, stats and media links. Save early or cancel any time.</p></div>
-      <div class="demo">
-        <div class="pop">
-          <div class="ph2">Export bookmarks <span>Running in your X tab</span></div>
-          <div class="lim"><span>20</span><span>100</span><span>500</span><span class="on">All</span></div>
-          <div class="fmt"><span>CSV</span><span>MD</span><span>JSON</span></div>
+      <div class="card" data-demo="export">
+        <div class="demo stagec">
+          <div class="pop">
+            <div class="ph2"><span class="ttl"><img src="icon.png" alt="">Export bookmarks</span><span>Running in your X tab</span></div>
+            <div class="lim"><span>20</span><span>100</span><span>500</span><span class="on">All</span></div>
+            <div class="fmt"><span>CSV</span><span>MD</span><span>JSON</span></div>
+          </div>
           <div class="pillbar"><span class="n">Exporting bookmarks… 0</span><i>Save now</i><i class="g">Cancel</i></div>
         </div>
+        <div class="txt"><h3>Export your bookmarks</h3><p>Take the last 20, 100, 500 or all of them out of X as CSV, Markdown or JSON, with text, author, date, stats and media links.</p></div>
       </div>
     </div>
   </section>
@@ -498,7 +523,7 @@ tabs.forEach((t, i) => t.addEventListener('click', () => {
   document.getElementById('caption').textContent = CAPS[i];
 }));
 
-// working bento demos: real posts, a cursor, zoom in and out
+// working bento demos: real posts, a cursor, no zoom
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'K' : String(Math.round(n))).replace('.0', '');
 const CUR = '<svg viewBox="0 0 28 28"><path d="M6 3v20l5-5 3.5 8 3.6-1.5-3.5-7.7h7z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>';
@@ -506,30 +531,17 @@ function rig(el) {
   const demo = el.querySelector('.demo');
   let cur = demo.querySelector('.cur');
   if (!cur) { cur = document.createElement('div'); cur.className = 'cur'; cur.innerHTML = CUR; demo.appendChild(cur); }
-  return { el, demo, cur, scene: demo.querySelector('.scene') };
+  return { el, demo, cur };
 }
 const $ = (g, s) => g.el.querySelector(s);
-function rest(g) { const d = g.demo.getBoundingClientRect(); g.cur.style.transitionDuration = '0ms'; g.cur.style.transform = `translate(${d.width * 0.78}px,${d.height * 0.86}px)`; }
-async function move(g, t, ms = 800) {
+function rest(g) { const d = g.demo.getBoundingClientRect(); g.cur.style.transitionDuration = '0ms'; g.cur.style.opacity = '0'; g.cur.style.transform = `translate(${d.width * 0.82}px,${d.height * 0.9}px)`; }
+async function move(g, t, ms = 900) {
   const d = g.demo.getBoundingClientRect(); const r = t.getBoundingClientRect();
-  g.cur.style.transitionDuration = ms + 'ms';
+  g.cur.style.opacity = '1'; g.cur.style.transitionDuration = ms + 'ms';
   g.cur.style.transform = `translate(${r.left - d.left + r.width / 2 - 5}px,${r.top - d.top + r.height / 2 - 3}px)`;
   await sleep(ms + 60);
 }
 async function tap(g) { g.cur.classList.add('tap'); await sleep(150); g.cur.classList.remove('tap'); await sleep(110); }
-function zoom(g, t, s) {
-  const sc = g.scene;
-  if (!t) { sc.style.transform = ''; return; }
-  const keep = sc.style.transform; sc.style.transition = 'none'; sc.style.transform = '';
-  const sr = sc.getBoundingClientRect(); const tr = t.getBoundingClientRect(); const dr = g.demo.getBoundingClientRect();
-  sc.style.transform = keep; void sc.offsetWidth; sc.style.transition = '';
-  const ox = sr.left - dr.left; const oy = sr.top - dr.top;
-  let tx = dr.width / 2 - ox - (tr.left - sr.left + tr.width / 2) * s;
-  let ty = dr.height / 2 - oy - (tr.top - sr.top + tr.height / 2) * s;
-  tx = Math.min(-ox * (s - 1) * 0, Math.max(dr.width - 2 * ox - sr.width * s, tx));
-  ty = Math.min(0, Math.max(dr.height - oy - sr.height * s, ty));
-  sc.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
-}
 async function count(node, end, ms) {
   const t0 = performance.now();
   await new Promise((res) => { const f = (n) => { const t = Math.min(1, (n - t0) / ms); node.textContent = short(end * (1 - Math.pow(1 - t, 3))); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
@@ -537,61 +549,55 @@ async function count(node, end, ms) {
 
 const demos = {
   async views(g) {
-    const vw = $(g, '[data-t=views]'); const n = vw.querySelector('.n'); const bar = $(g, '.xbar');
-    vw.classList.remove('on', 'hl'); n.textContent = '0'; zoom(g); rest(g); await sleep(900);
-    zoom(g, bar, 1.75); await sleep(1000);
-    vw.classList.add('on', 'hl'); await move(g, vw, 700);
-    await count(n, 9316248, 1300); n.textContent = '9.3M';
-    await sleep(1300); vw.classList.remove('hl');
-    zoom(g); await sleep(2400);
+    const vw = $(g, '[data-t=views]'); const n = vw.querySelector('.n');
+    vw.classList.remove('on', 'hl'); n.textContent = '0'; rest(g); await sleep(1000);
+    vw.classList.add('on', 'hl'); count(n, 9316248, 1400);
+    await move(g, vw, 900); await sleep(1500);
+    vw.classList.remove('hl'); await sleep(2600);
   },
   async paid(g) {
-    const fold = $(g, '[data-t=fold]'); const strip = $(g, '[data-t=strip]'); const btn = $(g, '[data-t=show]');
-    fold.classList.add('shut'); strip.classList.remove('shut'); btn.textContent = 'Show'; rest(g); await sleep(1300);
-    await move(g, btn, 800); await tap(g);
-    btn.textContent = 'Hide'; fold.classList.remove('shut'); await sleep(2300);
-    await move(g, btn, 400); await tap(g);
-    btn.textContent = 'Show'; fold.classList.add('shut'); await sleep(1800);
+    const fold = $(g, '[data-t=fold]'); const btn = $(g, '[data-t=show]');
+    fold.classList.add('shut'); btn.textContent = 'Show'; rest(g); await sleep(1300);
+    await move(g, btn, 900); await tap(g);
+    btn.textContent = 'Hide'; fold.classList.remove('shut'); await sleep(2400);
+    await move(g, btn, 300); await tap(g);
+    btn.textContent = 'Show'; fold.classList.add('shut'); await sleep(1900);
   },
   async download(g) {
     const dl = $(g, '[data-t=dl]'); const toast = $(g, '.xtoast');
-    dl.className = 'a'; dl.innerHTML = '<svg><use href="#i-dl"/></svg>'; toast.classList.remove('on'); zoom(g); rest(g); await sleep(900);
-    zoom(g, $(g, '.xbar'), 1.35); await sleep(1000);
-    await move(g, dl, 700); await tap(g);
-    dl.classList.add('hot'); dl.innerHTML = '<span class="spin"></span>'; await sleep(1000);
+    dl.className = 'a'; dl.innerHTML = '<svg><use href="#i-dl"/></svg>'; toast.classList.remove('on'); rest(g); await sleep(1000);
+    await move(g, dl, 900); dl.classList.add('hot'); await sleep(250); await tap(g);
+    dl.innerHTML = '<span class="spin"></span>'; await sleep(1100);
     dl.classList.remove('hot'); dl.classList.add('ok'); dl.innerHTML = '<svg><use href="#i-check"/></svg>';
-    toast.classList.add('on'); await sleep(1900);
-    toast.classList.remove('on'); zoom(g); await sleep(1400);
+    toast.classList.add('on'); await sleep(2200);
+    toast.classList.remove('on'); await sleep(1200);
   },
   async image(g) {
-    const dlg = $(g, '.dlg'); const pc = $(g, '.pc'); const seg = [...g.el.querySelectorAll('.sg span')]; const themes = ['light', 'dim', 'dark'];
+    const pc = $(g, '.pc'); const seg = [...g.el.querySelectorAll('.sg span')]; const themes = ['light', 'dim', 'dark']; const toast = $(g, '.xtoast');
     const set = (i) => { pc.className = 'pc ' + themes[i]; seg.forEach((s, j) => s.classList.toggle('on', i === j)); };
-    dlg.classList.remove('on'); set(2); rest(g); await sleep(900);
-    await move(g, $(g, '[data-t=img]'), 800); await tap(g);
-    dlg.classList.add('on'); await sleep(1100);
-    for (const i of [0, 1, 2]) { await move(g, seg[i], 500); await tap(g); set(i); await sleep(1000); }
-    await move(g, $(g, '.bt'), 500); await tap(g); await sleep(300);
-    dlg.classList.remove('on'); await sleep(1300);
+    set(2); toast.classList.remove('on'); rest(g); await sleep(900);
+    for (const i of [0, 1, 2]) { await move(g, seg[i], i ? 500 : 900); await tap(g); set(i); await sleep(1200); }
+    await move(g, $(g, '.bt'), 500); await tap(g); toast.classList.add('on'); await sleep(1800);
+    toast.classList.remove('on'); await sleep(900);
   },
   async country(g) {
-    const flags = [...g.el.querySelectorAll('.flag')]; const tip = $(g, '.tip');
-    flags.forEach((f) => f.classList.remove('on')); tip.classList.remove('on'); zoom(g); rest(g); await sleep(800);
-    for (const f of flags) { f.classList.add('on'); await sleep(380); }
-    zoom(g, $(g, '.post'), 1.3); await sleep(1000);
-    await move(g, flags[0], 700);
-    const d = g.demo.getBoundingClientRect(); const r = flags[0].getBoundingClientRect();
-    tip.textContent = 'Account based in ' + flags[0].dataset.c;
-    tip.style.left = Math.max(8, Math.min(d.width - tip.offsetWidth - 8, r.left - d.left - 80)) + 'px'; tip.style.top = (r.bottom - d.top + 8) + 'px'; tip.classList.add('on');
-    await sleep(1900); tip.classList.remove('on');
-    zoom(g); await sleep(2000);
+    const flags = [...g.el.querySelectorAll('.flag')]; const tip = $(g, '.tip'); const sc = $(g, '.scene');
+    flags.forEach((f) => f.classList.remove('on')); tip.classList.remove('on'); rest(g); await sleep(800);
+    for (const f of flags) { f.classList.add('on'); await sleep(420); }
+    await move(g, flags[1], 900);
+    const s = sc.getBoundingClientRect(); const r = flags[1].getBoundingClientRect();
+    tip.textContent = 'Account based in ' + flags[1].dataset.c;
+    tip.style.left = Math.max(8, Math.min(s.width - tip.offsetWidth - 8, r.left - s.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (r.top - s.top - tip.offsetHeight - 8) + 'px'; tip.classList.add('on');
+    await sleep(2200); tip.classList.remove('on'); await sleep(2000);
   },
   async export(g) {
     const lim = [...g.el.querySelectorAll('.lim span')]; const fm = [...g.el.querySelectorAll('.fmt span')]; const p = $(g, '.pillbar'); const n = p.querySelector('.n');
-    fm.forEach((f) => f.classList.remove('on')); p.classList.remove('on', 'fin'); lim.forEach((s, i) => s.classList.toggle('on', i === 3)); rest(g); await sleep(800);
-    await move(g, lim[1], 800); await tap(g); lim.forEach((s, i) => s.classList.toggle('on', i === 1)); await sleep(350);
+    fm.forEach((f) => f.classList.remove('on')); p.classList.remove('on', 'fin'); lim.forEach((s, i) => s.classList.toggle('on', i === 3)); rest(g); await sleep(900);
+    await move(g, lim[1], 900); await tap(g); lim.forEach((s, i) => s.classList.toggle('on', i === 1)); await sleep(400);
     await move(g, fm[0], 600); await tap(g); fm[0].classList.add('on'); await sleep(250); p.classList.add('on');
-    for (let k = 0; k <= 100; k += 4) { n.textContent = `Exporting bookmarks… ${k}`; await sleep(60); }
-    n.textContent = 'Saved 100 bookmarks to CSV'; p.classList.add('fin'); await sleep(2200);
+    for (let k = 0; k <= 100; k += 2) { n.textContent = `Exporting bookmarks… ${k}`; await sleep(30); }
+    n.textContent = 'Saved 100 bookmarks to CSV'; p.classList.add('fin'); await sleep(2300);
   },
 };
 const running = new WeakSet();
