@@ -47,6 +47,10 @@ header.top nav a.l:hover { color: var(--fg); }
   font-weight: 500; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; transition: transform .12s, opacity .15s; }
 .btn:hover { opacity: .9; } .btn:active { transform: scale(.98); }
 .btn svg { width: 18px; height: 18px; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line2); cursor: default; }
+.btn.ghost:hover { opacity: 1; } .btn.ghost:active { transform: none; }
+.btn em { font-style: normal; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--card2); color: var(--muted); }
 .btn.sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
 
 /* hero */
@@ -102,82 +106,115 @@ h2 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0; text-align
 .wide .demo { border-bottom: 0; border-left: 1px solid var(--line); height: auto; min-height: 230px; display: grid; place-items: center; padding: 28px; }
 .wide .demo::after { display: none; }
 
-/* X post mockups */
-.tw { display: flex; gap: 10px; padding: 12px 14px 4px; background: var(--x-bg); border: 1px solid var(--x-line); border-radius: 14px; color: var(--x-fg);
-  font: 14.5px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0; text-align: left; }
-.tw + .tw { margin-top: 8px; }
-.tw.solo { padding-bottom: 12px; }
-.av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 Inter, sans-serif; color: #fff; }
-.tb { flex: 1; min-width: 0; }
-.th { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
-.th b { font-weight: 700; }
-.th .vb { width: 16px; height: 16px; flex: none; }
-.th .h { color: var(--x-muted); overflow: hidden; text-overflow: ellipsis; }
-.th .flag { font-size: 13px; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .35s cubic-bezier(.3,1.6,.5,1); }
-.th .flag.on { opacity: 1; transform: none; }
-.tw p.t { margin: 2px 0 0; color: var(--x-fg); font-size: 14.5px; line-height: 1.38; }
-.bar { display: flex; align-items: center; justify-content: space-between; margin: 4px -6px 0; color: var(--x-muted); font-size: 12.5px; }
-.act { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px; border-radius: 999px; white-space: nowrap; }
-.act svg { width: 17px; height: 17px; flex: none; }
-.bar .rt { display: flex; }
-.views { overflow: hidden; max-width: 0; opacity: 0; transition: max-width .5s cubic-bezier(.3,.7,.3,1), opacity .4s, color .4s; }
-.views.on { max-width: 90px; opacity: 1; }
-.views.hl { color: var(--blue); }
-.media { position: relative; margin-top: 9px; height: 112px; border-radius: 12px; border: 1px solid var(--x-line); overflow: hidden;
-  background: radial-gradient(circle at 72% 34%, #f5c26b 0 13%, transparent 14%), linear-gradient(180deg, #2b4c7e 0%, #5b7fb0 55%, #24324a 56%, #1b2536 100%); }
-.media .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px; border-radius: 50%; background: rgba(0,0,0,.55); border: 2px solid #fff; display: grid; place-items: center; }
-.media .play::after { content: ""; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
-.media .dur { position: absolute; left: 8px; bottom: 8px; font: 600 11px/1 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.7); padding: 3px 5px; border-radius: 4px; }
-.dl { transition: color .2s, background .2s; }
-.dl.hot { color: var(--blue); background: rgba(29,155,240,.14); }
-.dl.done { color: #00ba7c; }
+/* real X posts, rebuilt in X's own layout */
+.card .demo { background: var(--x-bg); }
+.row3 .card .demo { padding: 16px 0 0; }
+.row3 .post { padding: 10px 14px 4px; gap: 10px; }
+.row3 .post .pic { width: 34px; height: 34px; }
+.row2 .card .demo { padding: 14px 0 0; }
+.scene { position: relative; transform-origin: 0 0; transition: transform .9s cubic-bezier(.65,0,.25,1); will-change: transform; }
+.post { display: flex; gap: 12px; padding: 12px 16px 4px; color: var(--x-fg); text-align: left; border-bottom: 1px solid var(--x-line);
+  font: 15px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0; }
+.post .pic { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #333 center/cover; }
+.post .pic.sq { border-radius: 8px; }
+.post .bd { flex: 1; min-width: 0; }
+.post .hd { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.post .hd b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.post .hd .h { color: var(--x-muted); overflow: hidden; text-overflow: ellipsis; }
+.post .hd .vb { width: 18px; height: 18px; flex: none; }
+.post .tx { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.post .tx a, .post .tx .at { color: var(--blue); text-decoration: none; }
+.post .lab { margin-top: 6px; color: var(--x-muted); font-size: 13px; }
+.post .mg { display: grid; gap: 2px; margin-top: 12px; border-radius: 16px; overflow: hidden; border: 1px solid var(--x-line); }
+.post .mg.two { grid-template-columns: 1fr 1fr; }
+.post .mg i { display: block; background: #111 center/cover; }
+.post .vid { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; border: 1px solid var(--x-line); background: #111 center 28%/cover; }
+.post .vid::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: #1d9bf0;
+  border: 3px solid #fff; box-sizing: border-box; }
+.post .vid::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; margin: -9px 0 0 -5px; border-left: 16px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.xbar { display: flex; align-items: center; justify-content: space-between; margin: 4px -8px 0; color: var(--x-muted); font-size: 13px; }
+.xbar .a { display: flex; align-items: center; gap: 2px; height: 34px; padding: 0 8px 0 6px; border-radius: 999px; white-space: nowrap; transition: color .2s, background .2s; }
+.xbar .a svg { width: 18.75px; height: 18.75px; flex: none; }
+.xbar .r { display: flex; }
+.xbar .vw { overflow: hidden; max-width: 0; padding: 0; opacity: 0; transition: max-width .6s cubic-bezier(.3,.7,.3,1), opacity .4s, padding .6s, color .5s; }
+.xbar .vw.on { max-width: 110px; opacity: 1; padding: 0 8px 0 6px; }
+.xbar .vw.hl { color: var(--blue); }
+.xbar .a.hot { color: var(--blue); background: rgba(29,155,240,.12); }
+.xbar .a.ok { color: #00ba7c; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(29,155,240,.25); border-top-color: var(--blue); animation: sp .7s linear infinite; margin: 0 1px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.flag { display: inline-block; font-size: 14px; transform: scale(0); opacity: 0; transition: transform .4s cubic-bezier(.3,1.6,.5,1), opacity .2s; }
+.flag.on { transform: none; opacity: 1; }
+.tip { position: absolute; z-index: 4; padding: 5px 8px; border-radius: 4px; background: rgba(91,112,131,.95); color: #fff; font: 12px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap; opacity: 0; transform: translateY(4px); transition: .2s; pointer-events: none; }
+.tip.on { opacity: 1; transform: none; }
 
-/* ad collapse */
-.adwrap { display: grid; grid-template-rows: 1fr; margin-top: 8px; transition: grid-template-rows .55s cubic-bezier(.4,.1,.2,1), margin .55s; }
-.adwrap > div { overflow: hidden; min-height: 0; }
-.adwrap.shut { grid-template-rows: 0fr; margin-top: 0; }
-.strip { display: flex; justify-content: space-between; align-items: center; height: 0; overflow: hidden; padding: 0 14px; font: 12.5px/1 -apple-system, BlinkMacSystemFont, sans-serif; color: var(--x-muted);
-  background: var(--x-bg); border: 1px solid transparent; border-radius: 12px; transition: height .45s .15s, border-color .3s .15s, margin .45s .15s; margin-top: 0; }
-.strip.on { height: 36px; border-color: var(--x-line); margin-top: 8px; }
-.strip b { color: var(--blue); font-weight: 700; }
-.adtag { color: var(--x-muted); font-size: 12.5px; margin-top: 4px; }
+/* paid partnership strip, as Chirpkit draws it */
+.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .6s cubic-bezier(.4,.1,.2,1); }
+.fold > div { overflow: hidden; min-height: 0; }
+.fold.shut { grid-template-rows: 0fr; }
+.xstrip { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 34px; border-bottom: 1px solid var(--x-line);
+  font: 13px/1 -apple-system, BlinkMacSystemFont, sans-serif; color: var(--x-muted); }
+.xstrip b { color: var(--blue); font-weight: 700; }
 
-.toast { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 14px); opacity: 0; transition: .3s; white-space: nowrap; z-index: 3;
-  background: var(--blue); color: #fff; font: 600 13px/1 Inter, sans-serif; padding: 10px 14px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* cursor and toast */
+.cur { position: absolute; left: 0; top: 0; z-index: 9; width: 26px; height: 26px; pointer-events: none; transition: transform .8s cubic-bezier(.65,0,.25,1), opacity .3s;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.cur svg { width: 26px; height: 26px; transition: transform .15s; }
+.cur.tap svg { transform: scale(.8); }
+.xtoast { position: absolute; left: 50%; top: 12px; z-index: 8; transform: translate(-50%, -12px); opacity: 0; transition: .35s; white-space: nowrap;
+  background: var(--blue); color: #fff; font: 600 13px/1 -apple-system, BlinkMacSystemFont, sans-serif; padding: 11px 14px; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.xtoast.on { opacity: 1; transform: translate(-50%, 0); }
 
-/* save as image */
-.imgcard { width: 252px; margin: 0 auto; padding: 16px; border-radius: 14px; border: 1px solid; transition: background .45s, color .45s, border-color .45s; text-align: left; }
-.imgcard .th b { font: 700 13.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; }
-.imgcard .xl { width: 15px; height: 15px; margin-left: auto; }
-.imgcard .who { display: flex; align-items: center; gap: 8px; }
-.imgcard .who .h { display: block; font: 12.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; opacity: .6; }
-.imgcard p { margin: 10px 0 0; font: 15px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.imgcard .meta { margin-top: 10px; padding-top: 0; font: 12px/1 -apple-system, BlinkMacSystemFont, sans-serif; }
-.imgcard .meta span { opacity: .6; }
-.th-light { background: #fff; color: #0f1419; border-color: #e5e7eb; }
-.th-dim { background: #15202b; color: #f7f9f9; border-color: #38444d; }
-.th-dark { background: #000; color: #e7e9ea; border-color: #2f3336; }
-.seg { display: flex; gap: 2px; margin: 14px auto 0; width: max-content; padding: 3px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); }
-.seg span { font: 600 12px/1 Inter, sans-serif; padding: 7px 11px; border-radius: 999px; color: var(--muted); transition: .3s; }
-.seg span.on { background: var(--btn); color: var(--btn-fg); }
+/* save-as-image dialog */
+.dlg { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(91,112,131,.4); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.dlg.on { opacity: 1; }
+.dlg .pn { width: 86%; padding: 12px; border-radius: 16px; background: #000; border: 1px solid #2f3336; color: #e7e9ea; transform: scale(.94); transition: transform .35s; text-align: left;
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, sans-serif; }
+.dlg.on .pn { transform: none; }
+.dlg .tt { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 9px; }
+.dlg .row { display: flex; gap: 6px; align-items: center; margin-top: 9px; }
+.dlg .sg { display: flex; padding: 2px; border-radius: 999px; border: 1px solid #2f3336; }
+.dlg .sg span { padding: 5px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #71767b; transition: .25s; }
+.dlg .sg span.on { background: #eff3f4; color: #0f1419; }
+.dlg .bt { margin-left: auto; padding: 7px 12px; border-radius: 999px; background: #eff3f4; color: #0f1419; font-weight: 700; font-size: 12px; }
+.dlg .bt.g { margin-left: 0; background: transparent; color: #e7e9ea; border: 1px solid #536471; }
+.pc { padding: 12px 13px 8px; border-radius: 10px; transition: background .4s, color .4s; }
+.pc.light { background: #fff; color: #0f1419; --m: #536471; --l: #eff3f4; }
+.pc.dim { background: #15202b; color: #f7f9f9; --m: #8b98a5; --l: #38444d; }
+.pc.dark { background: #000; color: #e7e9ea; --m: #71767b; --l: #2f3336; border: 1px solid #2f3336; }
+.pc .ph { display: flex; align-items: center; gap: 8px; }
+.pc .ph .pic { width: 28px; height: 28px; border-radius: 50%; background: center/cover; flex: none; }
+.pc .ph b { font-size: 12.5px; display: flex; align-items: center; gap: 3px; } .pc .ph b svg { width: 13px; height: 13px; }
+.pc .ph span { display: block; font-size: 11.5px; color: var(--m); }
+.pc .ph .xl { width: 14px; height: 14px; margin-left: auto; }
+.pc p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.35; }
+.pc .mg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 8px; border-radius: 9px; overflow: hidden; height: 74px; }
+.pc .mg i { background: center/cover; }
+.pc .mt { margin-top: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--l); font-size: 11px; color: var(--m); }
+.pc .mt b { color: inherit; } .pc .mt b { color: currentColor; }
+.pc .ic { display: flex; justify-content: space-between; padding-top: 6px; color: var(--m); font-size: 10.5px; }
+.pc .ic span { display: flex; align-items: center; gap: 2px; } .pc .ic svg { width: 12px; height: 12px; }
 
-/* export */
-.exp { width: 100%; max-width: 360px; }
-.lim { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); }
+/* bookmarks export: Chirpkit popup + X progress pill */
+.pop { width: 100%; max-width: 340px; padding: 14px; border-radius: 14px; background: var(--card2); border: 1px solid var(--line); text-align: left; position: relative; }
+.pop .ph2 { display: flex; justify-content: space-between; font: 600 13px/1 Inter, sans-serif; margin-bottom: 11px; }
+.pop .ph2 span { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+.lim { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
 .lim span { text-align: center; font: 600 12.5px/1 Inter, sans-serif; padding: 8px 0; border-radius: 999px; color: var(--muted); transition: .3s; }
 .lim span.on { background: var(--btn); color: var(--btn-fg); }
 .fmt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
 .fmt span { text-align: center; font: 600 13px/1 Inter, sans-serif; padding: 10px 0; border-radius: 999px; border: 1px solid var(--line2); transition: .3s; }
 .fmt span.on { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
-.pillbar { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 7px 7px 16px; border-radius: 999px; background: #0f1419; color: #fff; border: 1px solid #2f3336;
+.pillbar { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 7px 7px 7px 16px; border-radius: 999px; background: #0f1419; color: #fff; border: 1px solid #2f3336;
   font: 600 13px/1 Inter, sans-serif; opacity: 0; transform: translateY(8px); transition: .35s; }
 .pillbar.on { opacity: 1; transform: none; }
-.pillbar.fin i { display: none; } .pillbar.fin { padding-right: 16px; }
 .pillbar .n { flex: 1; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pillbar i { font-style: normal; padding: 8px 11px; border-radius: 999px; background: #eff3f4; color: #0f1419; font-size: 12px; white-space: nowrap; }
 .pillbar i.g { background: transparent; color: #e7e9ea; }
-
+.wide .demo { background: transparent; }
+.pillbar.fin i { display: none; } .pillbar.fin { padding-right: 16px; }
 /* faq */
 .faqs { padding-top: 120px; }
 .faq { max-width: 640px; margin: 40px auto 0; padding: 6px; border-radius: 26px; background: var(--card2); border: 1px solid var(--line); }
@@ -229,6 +266,9 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 2h11A2.5 2.5 0 0 1 20 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zm3.5 6.2v7.6l6-3.8z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.24-8 5v2h16v-2c0-2.76-3.6-5-8-5z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5C3 4.12 4.12 3 5.5 3h13C19.88 3 21 4.12 21 5.5v13c0 1.38-1.12 2.5-2.5 2.5h-13C4.12 21 3 19.88 3 18.5v-13zM5.5 5c-.28 0-.5.22-.5.5v9.09l3.5-3.5 4 4 2.5-2.5 4 4V5.5c0-.28-.22-.5-.5-.5h-13zM19 18.5l-4-4-2.5 2.5-4-4L5 16.41v2.09c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5zM16 9.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></symbol>
+  <symbol id="i-badge-gray" viewBox="0 0 22 22"><path fill="#829aab" d="M20.4 11c0-1.3-.8-2.4-1.9-2.9.4-1.2.2-2.6-.7-3.5-.9-.9-2.3-1.2-3.5-.7C13.8 2.8 12.6 2 11.3 2S8.8 2.8 8.3 3.9c-1.2-.5-2.6-.2-3.5.7-.9.9-1.2 2.3-.7 3.5C2.9 8.6 2.1 9.7 2.1 11s.8 2.4 1.9 2.9c-.4 1.2-.2 2.6.7 3.5.9.9 2.3 1.2 3.5.7.5 1.1 1.7 1.9 3 1.9s2.5-.8 3-1.9c1.2.5 2.6.2 3.5-.7.9-.9 1.2-2.3.7-3.5 1.2-.5 2-1.6 2-2.9z"/><path fill="#fff" d="M9.6 15.2 6.4 12l1.3-1.3 1.9 1.9 4.7-4.8 1.3 1.3z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 22 44"><g fill="currentColor"><path d="M19 43C9 39 3 30 3.5 18l1.6.1C4.8 29 10 37.2 19.6 41.4z"/><ellipse cx="6" cy="34" rx="2.2" ry="5" transform="rotate(-40 6 34)"/><ellipse cx="3.2" cy="25" rx="2" ry="4.6" transform="rotate(-15 3.2 25)"/><ellipse cx="3.4" cy="16" rx="1.9" ry="4.3" transform="rotate(10 3.4 16)"/><ellipse cx="6" cy="8" rx="1.8" ry="4" transform="rotate(30 6 8)"/><ellipse cx="10.5" cy="38" rx="2" ry="4.4" transform="rotate(-70 10.5 38)"/></g></symbol>
 </svg>
 
@@ -239,16 +279,15 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
     <nav>
       <a class="l" href="#features">Features</a>
       <a class="l" href="#faq">FAQ</a>
-      <a class="l" href="https://github.com/Mukundkapoor26/chirpkit">GitHub</a>
-      <a class="btn sm" href="#get"><svg><use href="#i-chrome"/></svg>Add to Chrome</a>
+      <a class="btn sm" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>GitHub</a>
     </nav>
   </header>
 
   <section class="hero">
     <h1 class="disp">See view counts on X.<br>Hide every ad.</h1>
     <p class="sub">Chirpkit is a free Chrome extension for X (Twitter). It brings back the view count on every post, hides ads and paid partnerships, and downloads any video in one click.</p>
-    <div class="cta" id="get"><a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-chrome"/></svg>Add to Chrome</a></div>
-    <p class="note">Coming soon to the Chrome Web Store. <b>Totally free</b> and open source.</p>
+    <div class="cta" id="get"><a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>Get it on GitHub</a><span class="btn ghost" aria-disabled="true"><svg><use href="#i-chrome"/></svg>Chrome Web Store<em>Coming soon</em></span></div>
+    <p class="note"><b>Totally free</b> and open source. No account, no tracking.</p>
 
     <div class="tabs" role="tablist" aria-label="Where you use it">
       <button role="tab" aria-selected="true"><svg><use href="#i-feed"/></svg>In your feed</button>
@@ -276,104 +315,126 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
 
     <div class="grid row2">
       <div class="card" data-demo="views">
-        <div class="demo">
-          <div class="tw">
-            <div class="av" style="background:#7c5cff">AM</div>
-            <div class="tb">
-              <div class="th"><b>Ava Moreno</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@avabuilds · 2h</span></div>
-              <p class="t">Shipped a tiny side project this weekend. 40 lines of code, zero dependencies, and it already saves me an hour a day.</p>
-              <div class="bar">
-                <span class="act"><svg><use href="#i-reply"/></svg>48</span>
-                <span class="act"><svg><use href="#i-repost"/></svg>112</span>
-                <span class="act"><svg><use href="#i-like"/></svg>1.9K</span>
-                <span class="act views"><svg><use href="#i-views"/></svg><span class="vc">0</span></span>
-                <span class="rt"><span class="act"><svg><use href="#i-bookmark"/></svg></span><span class="act"><svg><use href="#i-share"/></svg></span></span>
+        <div class="demo nofade">
+          <div class="scene">
+            <div class="post">
+              <i class="pic sq" style="background-image:url(media/x/nasa.jpg)"></i>
+              <div class="bd">
+                <div class="hd"><b>NASA</b><svg class="vb"><use href="#i-badge-gray"/></svg><span class="h">@NASA · Dec 8</span></div>
+                <div class="tx">Seven images. Hundreds of thousands of light-years in view. Take it all in.</div>
+                <div class="mg two" style="height:112px"><i style="background-image:url(media/x/roman1.jpg)"></i><i style="background-image:url(media/x/roman2.jpg)"></i></div>
+                <div class="xbar">
+                  <span class="a"><svg><use href="#i-reply"/></svg>2.1K</span>
+                  <span class="a"><svg><use href="#i-repost"/></svg>25K</span>
+                  <span class="a"><svg><use href="#i-like"/></svg>100K</span>
+                  <span class="a vw" data-t="views"><svg><use href="#i-views"/></svg><span class="n">0</span></span>
+                  <span class="r"><span class="a"><svg><use href="#i-bookmark"/></svg></span><span class="a"><svg><use href="#i-share"/></svg></span></span>
+                </div>
               </div>
-            </div>
-          </div>
-          <div class="tw solo">
-            <div class="av" style="background:#f26b3a">LP</div>
-            <div class="tb">
-              <div class="th"><b>Leo Park</b><span class="h">@leopark · 4h</span></div>
-              <p class="t">Morning routine that actually stuck: phone in another room, one page of notes, then work.</p>
             </div>
           </div>
         </div>
         <div class="txt"><h3>View counts, back where they were</h3><p>The view count returns to every post, right after likes, in X's own style. Feed, profiles, replies, photos and GIFs.</p></div>
       </div>
 
-      <div class="card" data-demo="ads">
+      <div class="card" data-demo="paid">
         <div class="demo">
-          <div class="tw solo">
-            <div class="av" style="background:#14a37f">MS</div>
-            <div class="tb">
-              <div class="th"><b>Mia Santos</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@miasantos · 41m</span></div>
-              <p class="t">Reading list for the week is up. Short, sharp and mostly about design systems.</p>
-            </div>
-          </div>
-          <div class="adwrap"><div>
-            <div class="tw solo">
-              <div class="av" style="background:#e0a100">BC</div>
-              <div class="tb">
-                <div class="th"><b>Sam Cole</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@samcole · 3h</span></div>
-                <p class="t">Honestly the best app I've used all year. Link below 👇</p>
-                <div class="adtag">Paid partnership</div>
+          <div class="scene">
+            <div class="post">
+              <i class="pic" style="background-image:url(media/x/paulg.jpg)"></i>
+              <div class="bd">
+                <div class="hd"><b>Paul Graham</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@paulg · Dec 14</span></div>
+                <div class="tx">Intellectual progress often consists of realizing it's not all about us.</div>
+                <div class="xbar"><span class="a"><svg><use href="#i-reply"/></svg>149</span><span class="a"><svg><use href="#i-repost"/></svg>165</span><span class="a"><svg><use href="#i-like"/></svg>1.9K</span><span class="a"><svg><use href="#i-views"/></svg>119K</span><span class="r"><span class="a"><svg><use href="#i-share"/></svg></span></span></div>
               </div>
             </div>
-          </div></div>
-          <div class="strip"><span>Paid partnership hidden</span><b>Show</b></div>
-          <div class="tw solo" style="margin-top:8px">
-            <div class="av" style="background:#2f80ed">NK</div>
-            <div class="tb">
-              <div class="th"><b>Noah Kim</b><span class="h">@noahfilms · 1h</span></div>
-              <p class="t">Timelapse from the ridge this morning. Worth the 4am alarm.</p>
+            <div class="fold" data-t="fold"><div>
+              <div class="post">
+                <i class="pic" style="background-image:url(media/x/nossy.jpg)"></i>
+                <div class="bd">
+                  <div class="hd"><b>Nossy 🎑</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@NeetOlympics · Dec 15</span></div>
+                  <div class="tx">I'm officially joining <span class="at">@Pumpfun</span> as a paid partner.</div>
+                  <div class="lab">Paid partnership</div>
+                  <div class="xbar"><span class="a"><svg><use href="#i-reply"/></svg>89</span><span class="a"><svg><use href="#i-repost"/></svg>6</span><span class="a"><svg><use href="#i-like"/></svg>204</span><span class="a"><svg><use href="#i-views"/></svg>12K</span><span class="r"><span class="a"><svg><use href="#i-share"/></svg></span></span></div>
+                </div>
+              </div>
+            </div></div>
+            <div class="fold shut" data-t="strip"><div><div class="xstrip"><span>Paid partnership hidden</span><b data-t="show">Show</b></div></div></div>
+            <div class="post">
+              <i class="pic" style="background-image:url(media/x/sundar.jpg)"></i>
+              <div class="bd">
+                <div class="hd"><b>Sundar Pichai</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@sundarpichai · Dec 14</span></div>
+                <div class="tx">Really enjoy using the new Gemini agent in one continuous thread, we are rolling it out starting today.</div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="txt"><h3>No ads, on any plan</h3><p>Promoted posts are gone before they load. Paid partnerships fold into a thin strip you can open, so nothing jumps and there are no blank gaps.</p></div>
+        <div class="txt"><h3>No ads or paid partnerships</h3><p>Promoted posts are gone before they load, on any plan. Paid partnerships fold into a thin strip you can open, so nothing jumps and there are no blank gaps.</p></div>
       </div>
     </div>
 
     <div class="grid row3">
       <div class="card" data-demo="download">
         <div class="demo nofade">
-          <div class="tw">
-            <div class="av" style="background:#2f80ed">NK</div>
-            <div class="tb">
-              <div class="th"><b>Noah Kim</b><span class="h">@noahfilms · 5h</span></div>
-              <div class="media"><div class="play"></div><span class="dur">0:42</span></div>
-              <div class="bar">
-                <span class="act"><svg><use href="#i-reply"/></svg>64</span>
-                <span class="act"><svg><use href="#i-like"/></svg>4.2K</span>
-                <span class="act"><svg><use href="#i-views"/></svg>318K</span>
-                <span class="act dl"><svg><use href="#i-dl"/></svg></span>
+          <div class="scene">
+            <div class="post">
+              <i class="pic" style="background-image:url(media/x/mkbhd.jpg)"></i>
+              <div class="bd">
+                <div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD</span></div>
+                <div class="tx">10Gbps</div>
+                <div class="vid" style="height:132px;background-image:url(media/x/mkbhd-video.jpg)"></div>
+                <div class="xbar">
+                  <span class="a"><svg><use href="#i-reply"/></svg>811</span>
+                  <span class="a"><svg><use href="#i-like"/></svg>41K</span>
+                  <span class="a"><svg><use href="#i-views"/></svg>5.5M</span>
+                  <span class="a" data-t="dl"><svg><use href="#i-dl"/></svg></span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="toast">Saved noahfilms.mp4</div>
+          <div class="xtoast">Video saved to Downloads</div>
         </div>
         <div class="txt"><h3>Download any video</h3><p>A button next to Share saves the best-quality MP4 of any video or GIF.</p></div>
       </div>
 
       <div class="card" data-demo="image">
         <div class="demo nofade">
-          <div class="imgcard th-light">
-            <div class="who"><div class="av" style="background:#7c5cff;width:32px;height:32px;font-size:11px">AM</div>
-              <div><div class="th"><b>Ava Moreno</b><svg class="vb"><use href="#i-badge"/></svg></div><span class="h">@avabuilds</span></div>
-              <svg class="xl"><use href="#i-x"/></svg></div>
-            <p>Good tools disappear. You only notice them when they're gone.</p>
-            <div class="meta"><span>9:41 AM · Dec 15, 2026 · </span><b>98.1K</b> <span>Views</span></div>
+          <div class="scene">
+            <div class="post">
+              <i class="pic sq" style="background-image:url(media/x/nasa.jpg)"></i>
+              <div class="bd">
+                <div class="hd"><b>NASA</b><svg class="vb"><use href="#i-badge-gray"/></svg><span class="h">@NASA · Dec 8</span></div>
+                <div class="tx">Seven images. Hundreds of thousands of light-years in view.</div>
+                <div class="mg two" style="height:96px"><i style="background-image:url(media/x/roman3.jpg)"></i><i style="background-image:url(media/x/roman4.jpg)"></i></div>
+                <div class="xbar"><span class="a"><svg><use href="#i-like"/></svg>100K</span><span class="a"><svg><use href="#i-views"/></svg>9.3M</span><span class="a" data-t="img"><svg><use href="#i-img"/></svg></span><span class="a"><svg><use href="#i-share"/></svg></span></div>
+              </div>
+            </div>
           </div>
-          <div class="seg"><span class="on">Light</span><span>Dim</span><span>Dark</span></div>
+          <div class="dlg">
+            <div class="pn">
+              <div class="tt"><span>Save as image</span><span>×</span></div>
+              <div class="pc dark">
+                <div class="ph"><i class="pic" style="background-image:url(media/x/nasa.jpg);border-radius:6px"></i><div><b>NASA <svg><use href="#i-badge-gray"/></svg></b><span>@NASA</span></div><svg class="xl"><use href="#i-x"/></svg></div>
+                <p>Seven images. Hundreds of thousands of light-years in view. Take it all in.</p>
+                <div class="mg"><i style="background-image:url(media/x/roman1.jpg)"></i><i style="background-image:url(media/x/roman2.jpg)"></i></div>
+                <div class="mt">2:01 AM · Dec 8, 2026 · <b>9.3M</b> Views</div>
+                <div class="ic"><span><svg><use href="#i-reply"/></svg>2.1K</span><span><svg><use href="#i-repost"/></svg>25K</span><span><svg><use href="#i-like"/></svg>100K</span><span><svg><use href="#i-bookmark"/></svg>18K</span></div>
+              </div>
+              <div class="row"><div class="sg"><span>Light</span><span>Dim</span><span class="on">Dark</span></div><span class="bt">Download</span></div>
+            </div>
+          </div>
         </div>
-        <div class="txt"><h3>Save posts as images</h3><p>A clean card that looks exactly like X. Copy it or download a sharp PNG.</p></div>
+        <div class="txt"><h3>Save posts as images</h3><p>A clean card that looks exactly like X, in light, dim or dark. Copy it or download a sharp PNG.</p></div>
       </div>
 
       <div class="card" data-demo="country">
-        <div class="demo">
-          <div class="tw solo"><div class="av" style="background:#e94b7a">JR</div><div class="tb"><div class="th"><b>Jade Rivera</b><span class="h">@jaderivera</span><span class="flag">🇺🇸</span></div><p class="t">Shipping beats planning. Every time.</p></div></div>
-          <div class="tw solo"><div class="av" style="background:#14a37f">AK</div><div class="tb"><div class="th"><b>Arjun Mehta</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@arjunm</span><span class="flag">🇮🇳</span></div><p class="t">The best growth hack is a product people talk about.</p></div></div>
-          <div class="tw solo"><div class="av" style="background:#e0a100">LM</div><div class="tb"><div class="th"><b>Lena Müller</b><span class="h">@lenam</span><span class="flag">🇩🇪</span></div><p class="t">Hot take: most meetings should be docs.</p></div></div>
+        <div class="demo nofade">
+          <div class="scene">
+            <div class="post"><i class="pic" style="background-image:url(media/x/paulg.jpg)"></i><div class="bd"><div class="hd"><b>Paul Graham</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@paulg</span><span class="flag" data-c="United Kingdom">🇬🇧</span><span class="h">· Dec 14</span></div><div class="tx">Ron Conway has struck again. Thanks, Ron!</div></div></div>
+            <div class="post"><i class="pic" style="background-image:url(media/x/sundar.jpg)"></i><div class="bd"><div class="hd"><b>Sundar Pichai</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@sundarpichai</span><span class="flag" data-c="United States">🇺🇸</span></div><div class="tx">Great to meet PM @narendramodi at G20.</div></div></div>
+            <div class="post"><i class="pic" style="background-image:url(media/x/mkbhd.jpg)"></i><div class="bd"><div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD</span><span class="flag" data-c="United States">🇺🇸</span></div><div class="tx">10Gbps</div></div></div>
+          </div>
+          <div class="tip">Account based in United Kingdom</div>
         </div>
         <div class="txt"><h3>See where accounts are based</h3><p>A flag by the @handle, from X's own "Account based in" info.</p></div>
       </div>
@@ -382,10 +443,11 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
     <div class="card wide" data-demo="export">
       <div class="txt"><h3>Export your bookmarks</h3><p>Take the last 20, 100, 500 or all of them out of X as CSV, Markdown or JSON, with text, author, date, stats and media links. Save early or cancel any time.</p></div>
       <div class="demo">
-        <div class="exp">
-          <div class="lim"><span>20</span><span class="on">100</span><span>500</span><span>All</span></div>
+        <div class="pop">
+          <div class="ph2">Export bookmarks <span>Running in your X tab</span></div>
+          <div class="lim"><span>20</span><span>100</span><span>500</span><span class="on">All</span></div>
           <div class="fmt"><span>CSV</span><span>MD</span><span>JSON</span></div>
-          <div class="pillbar"><span class="n">Exporting… 0 / 100</span><i>Save now</i><i class="g">Cancel</i></div>
+          <div class="pillbar"><span class="n">Exporting bookmarks… 0</span><i>Save now</i><i class="g">Cancel</i></div>
         </div>
       </div>
     </div>
@@ -405,7 +467,7 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
   <section class="final">
     <h2 class="disp">Free. Open source. No catch.</h2>
     <p>A small tool that puts X back the way you liked it. Coming soon to the Chrome Web Store.</p>
-    <a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-chrome"/></svg>Add to Chrome</a>
+    <div class="cta" style="margin-top:0"><a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>Get it on GitHub</a><span class="btn ghost" aria-disabled="true"><svg><use href="#i-chrome"/></svg>Chrome Web Store<em>Coming soon</em></span></div>
   </section>
 
   <footer class="ft">
@@ -436,56 +498,108 @@ tabs.forEach((t, i) => t.addEventListener('click', () => {
   document.getElementById('caption').textContent = CAPS[i];
 }));
 
-// working bento demos, each loops while on screen
+// working bento demos: real posts, a cursor, zoom in and out
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const fmtK = (n) => (n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(Math.round(n)));
+const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'K' : String(Math.round(n))).replace('.0', '');
+const CUR = '<svg viewBox="0 0 28 28"><path d="M6 3v20l5-5 3.5 8 3.6-1.5-3.5-7.7h7z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function rig(el) {
+  const demo = el.querySelector('.demo');
+  let cur = demo.querySelector('.cur');
+  if (!cur) { cur = document.createElement('div'); cur.className = 'cur'; cur.innerHTML = CUR; demo.appendChild(cur); }
+  return { el, demo, cur, scene: demo.querySelector('.scene') };
+}
+const $ = (g, s) => g.el.querySelector(s);
+function rest(g) { const d = g.demo.getBoundingClientRect(); g.cur.style.transitionDuration = '0ms'; g.cur.style.transform = `translate(${d.width * 0.78}px,${d.height * 0.86}px)`; }
+async function move(g, t, ms = 800) {
+  const d = g.demo.getBoundingClientRect(); const r = t.getBoundingClientRect();
+  g.cur.style.transitionDuration = ms + 'ms';
+  g.cur.style.transform = `translate(${r.left - d.left + r.width / 2 - 5}px,${r.top - d.top + r.height / 2 - 3}px)`;
+  await sleep(ms + 60);
+}
+async function tap(g) { g.cur.classList.add('tap'); await sleep(150); g.cur.classList.remove('tap'); await sleep(110); }
+function zoom(g, t, s) {
+  const sc = g.scene;
+  if (!t) { sc.style.transform = ''; return; }
+  const keep = sc.style.transform; sc.style.transition = 'none'; sc.style.transform = '';
+  const sr = sc.getBoundingClientRect(); const tr = t.getBoundingClientRect(); const dr = g.demo.getBoundingClientRect();
+  sc.style.transform = keep; void sc.offsetWidth; sc.style.transition = '';
+  const ox = sr.left - dr.left; const oy = sr.top - dr.top;
+  let tx = dr.width / 2 - ox - (tr.left - sr.left + tr.width / 2) * s;
+  let ty = dr.height / 2 - oy - (tr.top - sr.top + tr.height / 2) * s;
+  tx = Math.min(-ox * (s - 1) * 0, Math.max(dr.width - 2 * ox - sr.width * s, tx));
+  ty = Math.min(0, Math.max(dr.height - oy - sr.height * s, ty));
+  sc.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+}
+async function count(node, end, ms) {
+  const t0 = performance.now();
+  await new Promise((res) => { const f = (n) => { const t = Math.min(1, (n - t0) / ms); node.textContent = short(end * (1 - Math.pow(1 - t, 3))); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+}
+
 const demos = {
-  async views(el) {
-    const v = el.querySelector('.views'); const c = el.querySelector('.vc');
-    v.classList.remove('on', 'hl'); c.textContent = '0'; await sleep(900);
-    v.classList.add('on', 'hl');
-    const t0 = performance.now(); const end = 214600;
-    await new Promise((res) => { const f = (n) => { const t = Math.min(1, (n - t0) / 1300); c.textContent = fmtK(end * (1 - Math.pow(1 - t, 3))); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
-    await sleep(900); v.classList.remove('hl'); await sleep(2600);
+  async views(g) {
+    const vw = $(g, '[data-t=views]'); const n = vw.querySelector('.n'); const bar = $(g, '.xbar');
+    vw.classList.remove('on', 'hl'); n.textContent = '0'; zoom(g); rest(g); await sleep(900);
+    zoom(g, bar, 1.75); await sleep(1000);
+    vw.classList.add('on', 'hl'); await move(g, vw, 700);
+    await count(n, 9316248, 1300); n.textContent = '9.3M';
+    await sleep(1300); vw.classList.remove('hl');
+    zoom(g); await sleep(2400);
   },
-  async ads(el) {
-    const w = el.querySelector('.adwrap'); const s = el.querySelector('.strip');
-    w.classList.remove('shut'); s.classList.remove('on'); await sleep(1600);
-    w.classList.add('shut'); s.classList.add('on'); await sleep(3400);
+  async paid(g) {
+    const fold = $(g, '[data-t=fold]'); const strip = $(g, '[data-t=strip]'); const btn = $(g, '[data-t=show]');
+    fold.classList.add('shut'); strip.classList.remove('shut'); btn.textContent = 'Show'; rest(g); await sleep(1300);
+    await move(g, btn, 800); await tap(g);
+    btn.textContent = 'Hide'; fold.classList.remove('shut'); await sleep(2300);
+    await move(g, btn, 400); await tap(g);
+    btn.textContent = 'Show'; fold.classList.add('shut'); await sleep(1800);
   },
-  async download(el) {
-    const b = el.querySelector('.dl'); const t = el.querySelector('.toast'); const use = b.querySelector('use');
-    b.className = 'act dl'; use.setAttribute('href', '#i-dl'); t.classList.remove('on'); await sleep(1100);
-    b.classList.add('hot'); await sleep(450);
-    b.classList.remove('hot'); b.classList.add('done'); use.setAttribute('href', '#i-check'); t.classList.add('on'); await sleep(2400);
-    t.classList.remove('on'); await sleep(700);
+  async download(g) {
+    const dl = $(g, '[data-t=dl]'); const toast = $(g, '.xtoast');
+    dl.className = 'a'; dl.innerHTML = '<svg><use href="#i-dl"/></svg>'; toast.classList.remove('on'); zoom(g); rest(g); await sleep(900);
+    zoom(g, $(g, '.xbar'), 1.35); await sleep(1000);
+    await move(g, dl, 700); await tap(g);
+    dl.classList.add('hot'); dl.innerHTML = '<span class="spin"></span>'; await sleep(1000);
+    dl.classList.remove('hot'); dl.classList.add('ok'); dl.innerHTML = '<svg><use href="#i-check"/></svg>';
+    toast.classList.add('on'); await sleep(1900);
+    toast.classList.remove('on'); zoom(g); await sleep(1400);
   },
-  async image(el) {
-    const card = el.querySelector('.imgcard'); const segs = [...el.querySelectorAll('.seg span')];
-    for (const [i, th] of ['light', 'dim', 'dark'].entries()) {
-      card.className = 'imgcard th-' + th; segs.forEach((s, j) => s.classList.toggle('on', i === j)); await sleep(1600);
-    }
+  async image(g) {
+    const dlg = $(g, '.dlg'); const pc = $(g, '.pc'); const seg = [...g.el.querySelectorAll('.sg span')]; const themes = ['light', 'dim', 'dark'];
+    const set = (i) => { pc.className = 'pc ' + themes[i]; seg.forEach((s, j) => s.classList.toggle('on', i === j)); };
+    dlg.classList.remove('on'); set(2); rest(g); await sleep(900);
+    await move(g, $(g, '[data-t=img]'), 800); await tap(g);
+    dlg.classList.add('on'); await sleep(1100);
+    for (const i of [0, 1, 2]) { await move(g, seg[i], 500); await tap(g); set(i); await sleep(1000); }
+    await move(g, $(g, '.bt'), 500); await tap(g); await sleep(300);
+    dlg.classList.remove('on'); await sleep(1300);
   },
-  async country(el) {
-    const flags = [...el.querySelectorAll('.flag')];
-    flags.forEach((f) => f.classList.remove('on')); await sleep(700);
-    for (const f of flags) { f.classList.add('on'); await sleep(550); }
-    await sleep(2600);
+  async country(g) {
+    const flags = [...g.el.querySelectorAll('.flag')]; const tip = $(g, '.tip');
+    flags.forEach((f) => f.classList.remove('on')); tip.classList.remove('on'); zoom(g); rest(g); await sleep(800);
+    for (const f of flags) { f.classList.add('on'); await sleep(380); }
+    zoom(g, $(g, '.post'), 1.3); await sleep(1000);
+    await move(g, flags[0], 700);
+    const d = g.demo.getBoundingClientRect(); const r = flags[0].getBoundingClientRect();
+    tip.textContent = 'Account based in ' + flags[0].dataset.c;
+    tip.style.left = Math.max(8, Math.min(d.width - tip.offsetWidth - 8, r.left - d.left - 80)) + 'px'; tip.style.top = (r.bottom - d.top + 8) + 'px'; tip.classList.add('on');
+    await sleep(1900); tip.classList.remove('on');
+    zoom(g); await sleep(2000);
   },
-  async export(el) {
-    const lim = [...el.querySelectorAll('.lim span')]; const fm = [...el.querySelectorAll('.fmt span')]; const p = el.querySelector('.pillbar'); const n = p.querySelector('.n');
-    fm.forEach((f) => f.classList.remove('on')); p.classList.remove('on', 'fin'); lim.forEach((s, i) => s.classList.toggle('on', i === 1));
-    await sleep(900); fm[0].classList.add('on'); await sleep(300); p.classList.add('on');
-    for (let k = 0; k <= 100; k += 4) { n.textContent = `Exporting… ${k} / 100`; await sleep(55); }
-    n.textContent = 'Saved 100 bookmarks to x-bookmarks.csv'; p.classList.add('fin'); await sleep(2200);
+  async export(g) {
+    const lim = [...g.el.querySelectorAll('.lim span')]; const fm = [...g.el.querySelectorAll('.fmt span')]; const p = $(g, '.pillbar'); const n = p.querySelector('.n');
+    fm.forEach((f) => f.classList.remove('on')); p.classList.remove('on', 'fin'); lim.forEach((s, i) => s.classList.toggle('on', i === 3)); rest(g); await sleep(800);
+    await move(g, lim[1], 800); await tap(g); lim.forEach((s, i) => s.classList.toggle('on', i === 1)); await sleep(350);
+    await move(g, fm[0], 600); await tap(g); fm[0].classList.add('on'); await sleep(250); p.classList.add('on');
+    for (let k = 0; k <= 100; k += 4) { n.textContent = `Exporting bookmarks… ${k}`; await sleep(60); }
+    n.textContent = 'Saved 100 bookmarks to CSV'; p.classList.add('fin'); await sleep(2200);
   },
 };
 const running = new WeakSet();
 const io = new IntersectionObserver((entries) => entries.forEach(async (e) => {
   const el = e.target; el.dataset.visible = e.isIntersecting ? '1' : '';
   if (!e.isIntersecting || running.has(el)) return;
-  running.add(el);
-  while (el.dataset.visible) await demos[el.dataset.demo](el);
+  running.add(el); const g = rig(el);
+  while (el.dataset.visible) await demos[el.dataset.demo](g);
   running.delete(el);
 }), { threshold: 0.35 });
 document.querySelectorAll('[data-demo]').forEach((el) => io.observe(el));
