@@ -107,7 +107,14 @@
     // X sends counts in t.counts (newer responses) or t.legacy (older ones),
     // and a response can carry some fields in one and the rest in the other.
     const cs = [t.counts, t.legacy].filter(Boolean);
-    const c = new Proxy({}, { get: (_, k) => { for (const o of cs) if (o[k] != null) return o[k]; return undefined; } });
+    // An edited post: X shows the counts from before the edit added in.
+    const pc = t.previous_counts || {};
+    const c = new Proxy({}, {
+      get: (_, k) => {
+        for (const o of cs) if (o[k] != null) return typeof o[k] === 'number' && typeof pc[k] === 'number' ? o[k] + pc[k] : o[k];
+        return undefined;
+      },
+    });
     const created = (t.details && t.details.created_at_ms) ||
       (t.legacy && t.legacy.created_at ? Date.parse(t.legacy.created_at) : null);
     return {

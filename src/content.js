@@ -118,7 +118,7 @@
   // same markup X uses for the like count, and follows the button when you
   // bookmark or unbookmark.
   const BM_ICON_ONLY = ['w-9', 'justify-center', 'px-0'];
-  function bookmarkCount(group, t, on) {
+  function bookmarkCount(group, t, on, id) {
     const btn = group.querySelector('[data-engagement-action="bookmark"] button') ||
       group.querySelector('button[aria-label="Bookmark"], button[aria-label="Bookmarked"], button[aria-label="Remove Bookmark"]');
     if (!btn) return;
@@ -129,7 +129,7 @@
     const native = !own && pill.querySelector('.x-animated-count-visual');
     const base = t && t.post && t.post.counts && t.post.counts.bookmarks;
     // A post that arrived without its bookmark count: ask X for it once.
-    if (on && !native && t && t.post && typeof base !== 'number') fetchCounts(t.id || btn.getAttribute('data-xu-id'));
+    if (on && !native && typeof base !== 'number') fetchCounts(id);
     if (!on || native || typeof base !== 'number') {
       if (own) {
         own.remove();
@@ -174,11 +174,15 @@
   const countQueue = [];
   let countRunning = false, countPausedUntil = 0;
   const COUNT_LIMIT = 150; // per tab: the query is cheap, but stay well under X's limits
+  function hasCount(id) {
+    const t = XU.tweets.get(id);
+    return !!(t && t.post && t.post.counts && typeof t.post.counts.bookmarks === 'number');
+  }
   function fetchCounts(id) {
     if (!id || countAsked.has(id) || countAsked.size >= COUNT_LIMIT) return;
     countAsked.add(id);
-    countQueue.push(id);
-    runCounts();
+    // Give the page reader (props.js) a moment first: it usually has the number.
+    setTimeout(() => { if (!hasCount(id)) { countQueue.push(id); runCounts(); } }, 1500);
   }
   async function runCounts() {
     if (countRunning) return;
@@ -189,6 +193,7 @@
         if (wait > 0) { await new Promise((r) => setTimeout(r, Math.min(wait, 60000))); continue; }
         // Most recently queued first: that's what's on screen now.
         const id = countQueue.pop();
+        if (hasCount(id)) continue;
         try {
           const r = await XU.rpc('tweet', { id });
           if (r && r.rateLimited) {
@@ -212,8 +217,22 @@
   }
 
   // ---------------------------------------------------------------- per action bar
+  // The like slot: X's own marker, or the bar's child that holds the Like button
+  // (other extensions and X experiments sometimes drop the marker).
+  function likeSlot(group) {
+    const marked = group.querySelector(':scope > [data-engagement-action="like"]') || group.querySelector('[data-engagement-action="like"]');
+    if (marked) return marked;
+    for (const b of group.querySelectorAll('button[aria-label], [data-testid="like"], [data-testid="unlike"]')) {
+      const a = b.getAttribute('aria-label') || '';
+      if (!/(^|\.\s)(Like|Unlike|Liked)$|\bLikes?\.\s/.test(a) && !/like/.test(b.getAttribute('data-testid') || '')) continue;
+      let n = b;
+      while (n && n.parentElement !== group) n = n.parentElement;
+      if (n) return n;
+    }
+    return null;
+  }
   function processGroup(group) {
-    const like = group.querySelector('[data-engagement-action="like"]');
+    const like = likeSlot(group);
     if (!like) return;
     const s = XU.settings;
     const { id, user } = postFor(group);
@@ -237,7 +256,7 @@
     } else if (viewsSlot) viewsSlot.remove();
 
     // Bookmarks
-    bookmarkCount(group, t && { ...t, id }, s.bookmarks);
+    bookmarkCount(group, t, s.bookmarks, id);
 
     // Download
     let dl = group.querySelector('[data-xu-download]');
@@ -257,7 +276,7 @@
     // Country flag next to the author's @handle
     if (s.country) {
       const art = articleOf(group) || group.closest('article');
-      const screen = (t && t.post && t.post.author.screen) || user;
+      const screen = (t && t.post && t.post.author && t.post.author.screen) || user;
       if (art && screen) placeFlag(art, screen);
     }
   }
@@ -451,8 +470,12 @@
 
   // ---------------------------------------------------------------- scanning
   let queuedScan = false;
+  // After Chirpkit is updated or removed, this copy of the script is cut off
+  // from the extension; it stops so it never fights the new copy.
+  function alive() { try { return !!chrome.runtime.id; } catch { return false; } }
   function scheduleScan() {
     if (queuedScan || !started) return;
+    if (!alive()) { if (observer) observer.disconnect(); return; }
     queuedScan = true;
     requestAnimationFrame(() => {
       queuedScan = false;
@@ -471,6 +494,7 @@
   // X renders the first screen on the server and then hydrates it. Writing into
   // that HTML before hydration finishes causes mismatches, so wait for load.
   let started = false;
+  let observer = null;
   function start() {
     if (started) return;
     started = true;
@@ -485,7 +509,8 @@
       '[data-engagement-action="xu-views"] button{cursor:default}';
     (document.head || document.documentElement).appendChild(style);
     document.documentElement.setAttribute('data-x-utility', XU.VERSION);
-    new MutationObserver(scheduleScan).observe(document.body || document.documentElement, { childList: true, subtree: true });
+    observer = new MutationObserver(scheduleScan);
+    observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
     scheduleScan();
   }
   if (document.readyState === 'complete') setTimeout(start, 300);
@@ -494,6 +519,7 @@
   // ---------------------------------------------------------------- popup messages
   try {
     chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+      if (msg && msg.type === 'xu-ping') { reply(true); return; }
       if (!msg || msg.type !== 'xu-export') return;
       if (!XU.exportBookmarks) { reply({ ok: false }); return; }
       XU.exportBookmarks(msg.format, msg.limit);
