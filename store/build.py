@@ -1,5 +1,5 @@
-# Builds the Chrome Web Store images from real frames of the extension in use
-# (store/frames/*.png, cut from the landing page recordings), then renders them
+# Builds the Chrome Web Store images from frames of the landing page scenes and the
+# real popup (store/frames/*.png, captured at 2x by frames-grab.js), then renders them
 # with headless Chrome at the exact sizes the store asks for.
 import base64, subprocess, pathlib
 
@@ -32,17 +32,17 @@ def copy(title, sub):
 def shot(frame, color, img_style):
     return f'<div class="tile" style="background:{color}"><img src="data:image/png;base64,{F[frame]}" style="{img_style}"></div>'
 
-BLEED = 'left:44px;top:44px;width:720px'          # frame runs off the right/bottom edge
+C = 'left:50%;top:50%;transform:translate(-50%,-50%);'
 S = {
-  'screenshot-1': (1280, 800, '<div class="wrap">' + copy('Views are<br>back.', 'The view count returns to every post, right after likes, where it used to be. Photos, GIFs and videos too.') + shot('views', '#14203f', BLEED) + '</div>'),
-  'screenshot-2': (1280, 800, '<div class="wrap">' + copy('No ads.<br><span>No paid<br>partnerships.</span>', 'Promoted posts are removed on any plan. Paid partnerships fold into a thin strip you can open with Show.') + shot('paid', '#3a1622', BLEED) + '</div>'),
-  'screenshot-3': (1280, 800, '<div class="wrap">' + copy('Save any<br>video.', 'A download button sits next to Share on every video and GIF. One click saves the best-quality MP4.') + shot('download', '#17290f', BLEED) + '</div>'),
-  'screenshot-4': (1280, 800, '<div class="wrap">' + copy('Any post,<br>as an image.', 'A clean card that looks exactly like X, in light, dim or dark. Copy it or download a sharp PNG.') + shot('card', '#33280a', 'left:50%;top:50%;width:560px;transform:translate(-50%,-50%)') + '</div>'),
-  'screenshot-5': (1280, 800, '<div class="wrap">' + copy('Export your<br>bookmarks.', 'The last 20, 100, 500 or all of them, as CSV, Markdown or JSON. Plus account-country flags.') + shot('export-dark', '#211a3d', 'left:50%;top:50%;width:330px;transform:translate(-50%,-50%);border-radius:18px') + '</div>'),
+  'screenshot-1': (1280, 800, '<div class="wrap">' + copy('Views are<br>back.', 'The view count returns to every post, right after likes. The bookmark button shows how many people saved it.') + shot('views', '#14203f', C + 'width:660px;border-radius:18px') + '</div>'),
+  'screenshot-2': (1280, 800, '<div class="wrap">' + copy('No ads.<br><span>No paid<br>partnerships.</span>', 'Promoted posts are removed on any plan. Paid partnerships fold into a thin strip you can open with Show.') + shot('paid', '#3a1622', C + 'width:660px;border-radius:18px') + '</div>'),
+  'screenshot-3': (1280, 800, '<div class="wrap">' + copy('Download<br>any video.', 'A download button sits next to Share on every video and GIF. One click saves the best-quality MP4.') + shot('download', '#17290f', C + 'width:660px;border-radius:18px') + '</div>'),
+  'screenshot-4': (1280, 800, '<div class="wrap">' + copy('Any post,<br>as an image.', 'A clean card in light, dim or dark, with the stats. Copy it or download a sharp PNG.') + shot('card', '#33280a', C + 'width:480px;border-radius:18px') + '</div>'),
+  'screenshot-5': (1280, 800, '<div class="wrap">' + copy('Export your<br>bookmarks.', 'The last 20, 100, 500 or all of them, as CSV, Markdown or JSON. Plus a flag for where each account is based.') + shot('popup', '#211a3d', C + 'width:350px;border-radius:18px;border:1px solid #2a2d31') + '</div>'),
   'promo-small': (440, 280, f'''<div style="position:absolute;inset:0;padding:32px 34px;display:flex;flex-direction:column;justify-content:space-between;background:#000">
      <div class="brand" style="margin:0;font-size:22px;color:#fff"><img src="data:image/png;base64,{ICON}" style="width:40px;height:40px;border-radius:10px">Chirpkit</div>
      <div style="font-size:34px;font-weight:800;letter-spacing:-.045em;line-height:1.02">Views back.<br><span style="color:#6b6f76">No ads. Downloads.</span></div></div>'''),
-  'promo-marquee': (1400, 560, '<div class="wrap" style="padding-left:90px">' + copy('Views are back.<br><span>Ads are gone.</span>', 'View counts, no ads, video downloads, post images and bookmark export. Free and open source.') + shot('views', '#14203f', 'left:44px;top:40px;width:700px') + '</div>'),
+  'promo-marquee': (1400, 560, '<div class="wrap" style="padding-left:90px">' + copy('Views are back.<br><span>Ads are gone.</span>', 'View and bookmark counts, no ads, video downloads, post images and bookmark export. Free and open source.') + shot('views', '#14203f', C + 'width:620px;border-radius:18px') + '</div>'),
 }
 
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'

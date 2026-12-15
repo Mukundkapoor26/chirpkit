@@ -25,6 +25,10 @@ None of this data is sent anywhere other than x.com and X's own media servers, a
 - `downloads`: saves videos you choose to download.
 - Access to `x.com` and `twitter.com`: needed to change those pages.
 
+## This website
+
+The extension collects nothing. This website (chirpkit.online) uses Google Analytics to count visits and see which pages people read. Google Analytics sets cookies and receives your IP address, browser and pages viewed. You can block it with any ad blocker or Google's opt-out add-on: https://tools.google.com/dlpage/gaoptout
+
 ## Contact
 
 Open an issue at https://github.com/Mukundkapoor26/chirpkit/issues

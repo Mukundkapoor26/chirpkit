@@ -19,11 +19,16 @@
       const h = art.getAttribute('data-href');
       return { id: XU.idFromHref(h), user: XU.screenFromHref(h) };
     }
-    // The focused post on a /status/ page has no data-href wrapper.
+    // The focused post on a /status/ page has no data-href wrapper. Its id is
+    // the one in the address bar: links inside it can belong to a quoted post.
+    if (XU.idFromHref(location.pathname)) {
+      return { id: XU.idFromHref(location.pathname), user: XU.screenFromHref(location.pathname) };
+    }
     const box = group.closest('article') || group.parentElement;
     if (box) {
       for (const a of box.querySelectorAll('a[href*="/status/"]')) {
         if (a.closest('[role="article"][data-href]')) continue; // a quoted post
+        if (!a.querySelector('time')) continue; // the post's own date link, not a quote or a card
         const h = a.getAttribute('href');
         if (XU.idFromHref(h)) return { id: XU.idFromHref(h), user: XU.screenFromHref(h) };
       }
@@ -173,7 +178,9 @@
     let viewsSlot = group.querySelector(':scope > [data-engagement-action="xu-views"]');
     let views = t && typeof t.views === 'number' ? t.views : null;
     if (views == null) views = viewsFromAria(group);
-    if (s.views && views != null) {
+    // An opened post already shows "N Views" under its text, so it gets no button.
+    const focused = !articleOf(group) && !!XU.idFromHref(location.pathname);
+    if (s.views && views != null && !focused) {
       if (!viewsSlot) { viewsSlot = buildViews(group); like.after(viewsSlot); }
       else if (viewsSlot.previousElementSibling !== like) like.after(viewsSlot);
       const text = formatCount(views);

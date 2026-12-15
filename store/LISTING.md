@@ -8,35 +8,59 @@ Upload `dist/chirpkit-1.2.0.zip` (Build → Package → Upload new package).
 
 ## 2. Store listing
 
-**Title** (comes from the manifest): Chirpkit: View Counts, Ad Blocker & Video Downloader for X
+**Title** (comes from the manifest): Chirpkit: X (Twitter) View Counts, Ad Blocker & Video Downloader
 
-**Summary** (comes from the manifest): View and bookmark counts back on X. Hides ads and paid partnerships, downloads videos, exports bookmarks, saves posts as images.
+**Summary** (comes from the manifest): See view counts on X (Twitter) again. Hide ads, download videos, export bookmarks and save tweets as images. Free and open source.
 
 **Description:**
 
 ```
-X hid view counts on the web. Chirpkit puts them back, right after likes, exactly where they used to be, shows how many people bookmarked each post, and adds the tools X never shipped.
+X stopped showing view counts on the web. Chirpkit brings the view count back on every tweet, right after likes, exactly where it used to be. It also shows how many people bookmarked each post, hides ads and paid partnerships, and adds a video downloader, a tweet-to-image tool and a bookmark exporter.
 
-WHAT IT DOES
-• View counts back on every post: feed, profiles, replies and the post page, including photo, GIF and video posts.
-• Bookmark counts. The bookmark button shows how many people saved the post, and updates when you bookmark it.
-• Hide ads on any plan. Promoted posts are removed before they show up.
-• Hide paid partnerships. Posts marked as paid promotion fold into a thin strip; click Show to open one.
-• Video download. A button next to Share saves the best-quality MP4 of any video or GIF.
-• Save as image. Turn any post into a clean card that looks exactly like X, in light, dim or dark. Copy it or download a sharp PNG.
-• Bookmark export. Export the last 20, 100, 500 or all bookmarks as CSV, Markdown or JSON, with text, author, date, stats and media links. Cancel or save early at any time.
-• Account country. A flag next to the @handle from X's own "Account based in" info. Flags fill in as you browse (X allows about 50 lookups every 15 minutes) and are remembered for 30 days.
+Free, open source, no account and no tracking.
 
-Every feature has its own switch in the popup, and changes apply to your open X tab instantly.
+WHAT CHIRPKIT DOES ON X (TWITTER)
 
-PRIVATE BY DESIGN
-No server, no analytics, no tracking, no account. Everything runs in your browser on x.com. The code is open source: https://github.com/Mukundkapoor26/chirpkit
+👁 View counts are back
+See how many views every post has, in your home feed, on profiles, in replies and on the post page, including photo, GIF and video posts. The count uses X's own icon and style, so it looks like it never left.
+
+🔖 Bookmark counts
+The bookmark button shows how many people saved the post, and updates when you bookmark it yourself.
+
+🚫 Ad blocker for X
+Promoted tweets are removed from your timeline before they show up, on any plan, with no Premium needed. Posts marked as a paid partnership fold into a thin strip, and you can open one with Show.
+
+⬇ Twitter video downloader
+A download button sits next to Share on every video and GIF. One click saves the best-quality MP4 straight to your Downloads folder.
+
+🖼 Save a tweet as an image
+Turn any post into a clean card that looks exactly like X, in light, dim or dark, with or without the stats. Copy it or download a sharp PNG for slides, threads and newsletters.
+
+📥 Export Twitter bookmarks
+Export your last 20, 100, 500 or all bookmarks as CSV, Markdown or JSON, with the text, author, date, stats and media links. Cancel or save early at any time.
+
+🌍 Account country
+A small flag next to the @handle shows where an account is based, using X's own "Account based in" info. Flags fill in as you scroll (X allows about 50 lookups every 15 minutes) and are remembered for 30 days.
+
+HOW TO USE IT
+1. Add Chirpkit to Chrome.
+2. Open x.com. View counts and bookmark counts show up on their own.
+3. Click the Chirpkit icon to switch any feature on or off. Changes apply to your open X tab right away.
+
+FAQ
+• How do I see views on X again? Install Chirpkit and refresh x.com. The views number appears right after likes on every post.
+• Does it work on Twitter.com too? Yes, on x.com, twitter.com and pro.x.com.
+• Do I need X Premium to hide ads? No. Chirpkit hides promoted posts on free accounts too.
+• Is my data safe? Chirpkit has no server, no analytics and no tracking. Everything runs in your browser on x.com, and it never sees your password.
+
+PRIVATE AND OPEN SOURCE
+The full source code is on GitHub: https://github.com/Mukundkapoor26/chirpkit
 Website: https://chirpkit.online
 
-Chirpkit is an independent project and is not affiliated with or endorsed by X Corp.
+Chirpkit is an independent project and is not affiliated with, endorsed by or sponsored by X Corp. X and Twitter are trademarks of X Corp.
 ```
 
-**Category:** Social Networking (or Tools)
+**Category:** Social Networking
 **Language:** English
 
 **Graphics** (in `store/out/` unless noted):

@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Chirpkit: View Counts, Ad Blocker & Video Downloader for X",
+  "name": "Chirpkit: X (Twitter) View Counts, Ad Blocker & Video Downloader",
   "short_name": "Chirpkit",
   "version": "1.2.0",
   "minimum_chrome_version": "111",
-  "description": "View and bookmark counts back on X. Hides ads and paid partnerships, downloads videos, exports bookmarks, saves posts as images.",
+  "description": "See view counts on X (Twitter) again. Hide ads, download videos, export bookmarks and save tweets as images. Free and open source.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
