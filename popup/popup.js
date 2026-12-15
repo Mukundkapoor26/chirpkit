@@ -25,11 +25,11 @@ document.querySelectorAll('[data-format]').forEach((btn) => {
     if (!tab) return;
     chrome.tabs.sendMessage(tab.id, { type: 'xu-export', format: btn.dataset.format, limit }, (res) => {
       if (chrome.runtime.lastError || !res || !res.ok) {
-        hint.hidden = false; hint.textContent = 'Open x.com in this tab first, then export.';
+        hint.textContent = 'Open x.com first';
         hint.className = 'hint warn';
         return;
       }
-      hint.hidden = false; hint.textContent = 'Exporting in your X tab. You can save early or cancel there.';
+      hint.textContent = 'Running in your X tab';
       hint.className = 'hint ok';
       document.querySelectorAll('[data-format]').forEach((b) => { b.disabled = true; });
     });
