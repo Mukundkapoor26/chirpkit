@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+/*SITE*/
+</style>
+<style>
+*, *::before, *::after { transition: none !important; animation: none !important; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: Inter, sans-serif; }
+.beat { position: absolute; inset: 0; opacity: 0; }
+.panel { position: absolute; inset: 28px; border-radius: 44px; }
+.cap { position: absolute; left: 0; right: 0; top: 104px; text-align: center; color: #fff;
+  font: 600 96px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.05em; }
+.cap .w { display: inline-block; white-space: pre; }
+.sub { position: absolute; left: 0; right: 0; top: 222px; text-align: center; color: rgba(255,255,255,.62);
+  font: 500 44px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.035em; }
+.sub .w { display: inline-block; white-space: pre; }
+.place { position: absolute; left: 0; right: 0; top: 280px; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.place.full { top: 0; bottom: 0; }
+.scene { position: relative; width: 600px; border: 1px solid #2f3336 !important; border-radius: 18px !important; overflow: hidden;
+  background: #000; box-shadow: 0 40px 90px -30px rgba(0,0,0,.8) !important; transform: none !important; }
+.scene .post:last-child { border-bottom: 0; }
+.post { font-size: 15px; line-height: 20px; }
+.bm .bn, .vw .n { font-variant-numeric: tabular-nums; }
+.xbar .bm { transition: none; }
+.xbar .bm .bn { display: inline-block; overflow: hidden; max-width: 0; vertical-align: top; }
+.feedframe { width: 760px; border-radius: 22px; overflow: hidden; background: #000; border: 1px solid #2f3336; box-shadow: 0 40px 90px -30px rgba(0,0,0,.8); }
+.feedframe .bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #0f1012; border-bottom: 1px solid #2f3336; }
+.feedframe .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3d42; }
+.feedframe .bar span { margin-left: 18px; flex: 1; height: 26px; border-radius: 999px; background: #1c1e21; color: #8b9196; font: 500 14px/26px Inter, sans-serif; padding-left: 14px; }
+.feedframe img { display: block; width: 100%; height: 600px; object-fit: cover; object-position: top; }
+#cursor { position: absolute; left: 0; top: 0; z-index: 50; width: 58px; height: 58px; pointer-events: none; opacity: 0; transform-origin: 8px 6px; }
+#cursor svg { width: 58px; height: 58px; display: block; }
+#ring { position: absolute; z-index: 49; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 4px solid rgba(255,255,255,.9); opacity: 0; pointer-events: none; }
+.brand { display: flex; align-items: center; gap: 22px; color: #fff; font: 700 64px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.045em; }
+.brand img { width: 76px; height: 76px; border-radius: 18px; border: 1px solid rgba(255,255,255,.18); }
+.outro .brand { font-size: 150px; gap: 40px; }
+.outro .brand img { width: 170px; height: 170px; border-radius: 38px; border: 0; }
+.outro .line { margin-top: 40px; font: 600 60px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.045em; color: rgba(255,255,255,.75); }
+.outro .url { margin-top: 46px; color: rgba(255,255,255,.82); font: 600 52px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.035em; } .outro .url b { color: #1d9bf0; font-weight: 600; }
+
+.bg { position: absolute; inset: 0; }
+.bg.dark { background: #000; }
+.bg.light { background: radial-gradient(120% 90% at 70% 50%, #ffffff 0%, #eceef2 55%, #dfe2e7 100%); }
+.glow { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; filter: blur(120px); opacity: .55; }
+.copy { position: absolute; left: 130px; top: 0; bottom: 0; width: 800px; display: flex; flex-direction: column; justify-content: center; }
+.copy .l1, .copy .l2 { font: 600 104px/1.02 "Inter Tight", Inter, sans-serif; letter-spacing: -.052em; }
+.copy .l1 { color: #fff; } .light ~ .copy .l1 { color: #0b0d10; }
+.copy .l2 { color: #1d9bf0; }
+.copy .w { display: inline-block; white-space: pre; }
+.ui { position: absolute; left: 800px; right: 30px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; perspective: 2600px; }
+.ui.c { left: 0; right: 0; }
+.tilt { transform-style: preserve-3d; }
+.light ~ .ui .scene { box-shadow: 0 60px 120px -40px rgba(10,20,40,.55) !important; }
+.cine { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.cine .ph { position: absolute; inset: -2%; background-size: cover; background-position: center; }
+.cine .shade { position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 45%, rgba(0,0,0,.15), rgba(0,0,0,.75)), linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55)); }
+.cine .say { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #fff;
+  font: 400 118px/1.08 Newsreader, Georgia, serif; letter-spacing: -.025em; text-shadow: 0 4px 40px rgba(0,0,0,.45); }
+.cine .say .w { display: inline-block; white-space: pre; }
+.pc { width: 330px; }
+.pop { width: 340px; }
+.stagec { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pillbar { width: 340px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<!--SPRITE-->
+<div id="stage">
+  <section class="beat" id="c1"><div class="cine"><div class="ph" style="background-image:url(/launch/crowd.jpg)"></div><div class="shade"></div><div class="say" data-cap="Every post has an audience."></div></div></section>
+  <section class="beat" id="c2"><div class="cine"><div class="ph" style="background-image:url(/launch/seats.jpg)"></div><div class="shade"></div><div class="say" data-cap="X stopped showing you|how big it is."></div></div></section>
+  <section class="beat" id="b1">
+    <div class="bg dark"><div class="glow" style="background:#0d3b8a;left:900px;top:-110px"></div></div>
+    <div class="ui c"><div class="tilt"><div class="z " style="zoom:2.3;position:relative">
+      <div class="scene" data-k="nevo">
+        <div class="post">
+          <i class="pic" style="background-image:url(/media/x/nevo.jpg)"></i>
+          <div class="bd">
+            <div class="hd"><b>Nevo David</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@wickedguro · 9h</span></div>
+            <div class="tx">now we can't see views on the web also.
+who's gonna build a chrome extension that brings it back? ☠️</div>
+            <div class="xbar">
+              <span class="a"><svg><use href="#i-reply"/></svg>19</span>
+              <span class="a"><svg><use href="#i-repost"/></svg>5</span>
+              <span class="a"><svg><use href="#i-like"/></svg>45</span>
+              <span class="a vw"><svg><use href="#i-views"/></svg><span class="n">7.3K</span></span>
+              <span class="r"><span class="a bm"><svg><use href="#i-bookmark"/></svg><span class="bn">6</span></span><span class="a"><svg><use href="#i-share"/></svg></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </section>
+  <section class="beat" id="b2">
+    <div class="bg dark"><div class="glow" style="background:#0d3b8a;left:310px;top:-110px;opacity:.45"></div></div>
+    <div class="ui c" style="flex-direction:column">
+      <div class="copy" style="position:static;width:auto;align-items:center"><div class="l1" data-cap="So I built it."></div></div>
+      <div class="brand" style="margin-top:54px"><img src="/icon.png" alt="">Chirpkit</div>
+    </div>
+  </section>
+  <section class="beat" id="b3">
+    <div class="bg light"></div><div class="copy"><div class="l1" data-cap="Views are back."></div><div class="l2" data-cap="Right after likes."></div></div>
+    <div class="ui "><div class="tilt"><div class="z " style="zoom:1.75;position:relative"></div></div></div>
+  </section>
+  <section class="beat" id="b4">
+    <div class="bg dark"><div class="glow" style="background:#0d3b8a;left:900px;top:-110px"></div></div><div class="copy"><div class="l1" data-cap="Every post."></div><div class="l2" data-cap="Every feed."></div></div>
+    <div class="ui "><div class="tilt"><div class="z " style="zoom:1.22;position:relative"><div class="feedframe"><div class="bar"><i></i><i></i><i></i><span>x.com/home</span></div><img id="feed" alt=""></div></div></div></div>
+  </section>
+  <section class="beat" id="b5">
+    <div class="bg dark"><div class="glow" style="background:#7a0f2a;left:900px;top:-110px"></div></div><div class="copy"><div class="l1" data-cap="No ads."></div><div class="l2" data-cap="No paid posts."></div></div>
+    <div class="ui "><div class="tilt"><div class="z " style="zoom:1.55;position:relative">
+      <div class="scene">
+        <div class="post">
+          <i class="pic" style="background-image:url(/media/x/paulg.jpg)"></i>
+          <div class="bd">
+            <div class="hd"><b>Paul Graham</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@paulg · Dec 14</span></div>
+            <div class="tx">Intellectual progress often consists of realizing it's not all about us.</div>
+            <div class="xbar"><span class="a"><svg><use href="#i-reply"/></svg>149</span><span class="a"><svg><use href="#i-repost"/></svg>165</span><span class="a"><svg><use href="#i-like"/></svg>1.9K</span><span class="a"><svg><use href="#i-views"/></svg>119K</span><span class="r"><span class="a"><svg><use href="#i-share"/></svg></span></span></div>
+          </div>
+        </div>
+        <div class="fold" id="stripfold"><div><div class="xstrip"><span>Paid partnership hidden</span><b>Show</b></div></div></div>
+        <div class="fold" id="paidfold"><div>
+          <div class="post">
+            <i class="pic" style="background-image:url(/media/x/nossy.jpg)"></i>
+            <div class="bd">
+              <div class="hd"><b>Nossy 🎑</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@NeetOlympics · Dec 15</span></div>
+              <div class="tx">I'm officially joining <span class="at">@Pumpfun</span> as a paid partner.</div>
+              <div class="lab">Paid partnership</div>
+              <div class="xbar"><span class="a"><svg><use href="#i-reply"/></svg>89</span><span class="a"><svg><use href="#i-repost"/></svg>6</span><span class="a"><svg><use href="#i-like"/></svg>204</span><span class="a"><svg><use href="#i-views"/></svg>12K</span><span class="r"><span class="a"><svg><use href="#i-share"/></svg></span></span></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="post">
+          <i class="pic" style="background-image:url(/media/x/sundar.jpg)"></i>
+          <div class="bd">
+            <div class="hd"><b>Sundar Pichai</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@sundarpichai · Dec 14</span></div>
+            <div class="tx">Really enjoy using the new Gemini agent in one continuous thread, we are rolling it out starting today.</div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </section>
+  <section class="beat" id="b6">
+    <div class="bg light"></div><div class="copy"><div class="l1" data-cap="Download"></div><div class="l2" data-cap="any video."></div></div>
+    <div class="ui "><div class="tilt"><div class="z " style="zoom:1.75;position:relative">
+      <div class="scene">
+        <div class="post">
+          <i class="pic" style="background-image:url(/media/x/mkbhd.jpg)"></i>
+          <div class="bd">
+            <div class="hd"><b>Marques Brownlee</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@MKBHD · Dec 10</span></div>
+            <div class="tx">10Gbps</div>
+            <div class="vid" style="height:150px;background-image:url(/media/x/mkbhd-video.jpg)"></div>
+            <div class="xbar">
+              <span class="a"><svg><use href="#i-reply"/></svg>811</span>
+              <span class="a"><svg><use href="#i-repost"/></svg>2.8K</span>
+              <span class="a"><svg><use href="#i-like"/></svg>41K</span>
+              <span class="a"><svg><use href="#i-views"/></svg>5.5M</span>
+              <span class="r"><span class="a"><svg><use href="#i-bookmark"/></svg></span><span class="a" id="dl"><svg><use href="#i-dl"/></svg></span><span class="a"><svg><use href="#i-share"/></svg></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="xtoast" id="dltoast" style="top:auto;bottom:58px">Video saved to Downloads</div>
+      </div>
+    </div></div></div>
+  </section>
+  <section class="beat" id="b7">
+    <div class="bg dark"><div class="glow" style="background:#7a5300;left:900px;top:-110px"></div></div><div class="copy"><div class="l1" data-cap="Any post,"></div><div class="l2" data-cap="as an image."></div></div>
+    <div class="ui "><div class="tilt"><div class="z stagec" style="zoom:2.05;position:relative">
+      <div class="pc dark" id="pc">
+        <div class="ph"><i class="pic" style="background-image:url(/media/x/nasa.jpg);border-radius:7px"></i><div><b>NASA <svg><use href="#i-badge-gray"/></svg></b><span>@NASA</span></div></div>
+        <p>Seven images. Hundreds of thousands of light-years in view. Take it all in.</p>
+        <div class="mg"><i style="background-image:url(/media/x/roman1.jpg)"></i><i style="background-image:url(/media/x/roman2.jpg)"></i></div>
+        <div class="mt">2:01 AM · Dec 8, 2026 · <b>9.3M</b> Views</div>
+        <div class="ic"><span><svg><use href="#i-reply"/></svg>2.1K</span><span><svg><use href="#i-repost"/></svg>25K</span><span><svg><use href="#i-like"/></svg>100K</span><span><svg><use href="#i-bookmark"/></svg>18K</span></div>
+      </div>
+      <div class="ctrl"><div class="sg" id="sg"><span>Light</span><span>Dim</span><span class="on">Dark</span></div><span class="bt" id="png">Download PNG</span></div>
+      <div class="xtoast" id="imgtoast" style="top:-6px">Image saved</div>
+    </div></div></div>
+  </section>
+  <section class="beat" id="b8">
+    <div class="bg light"></div><div class="copy"><div class="l1" data-cap="See where"></div><div class="l2" data-cap="they're based."></div></div>
+    <div class="ui "><div class="tilt"><div class="z " style="zoom:1.75;position:relative">
+      <div class="scene" id="ctry" style="padding-top:44px">
+        <div class="post"><i class="pic" style="background-image:url(/media/x/paulg.jpg)"></i><div class="bd"><div class="hd"><b>Paul Graham</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@paulg</span><span class="flag" data-c="United Kingdom">🇬🇧</span><span class="h">· Dec 14</span></div><div class="tx">A hamper from Fortnum &amp; Mason appears, containing... Christmas tea.</div></div></div>
+        <div class="post"><i class="pic" style="background-image:url(/media/x/sundar.jpg)"></i><div class="bd"><div class="hd"><b>Sundar Pichai</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@sundarpichai</span><span class="flag">🇺🇸</span><span class="h">· Dec 14</span></div><div class="tx">Great to meet PM <span class="at">@narendramodi</span> at G20.</div></div></div>
+        <div class="post"><i class="pic" style="background-image:url(/media/x/nevo.jpg)"></i><div class="bd"><div class="hd"><b>Nevo David</b><svg class="vb"><use href="#i-badge"/></svg><span class="h">@wickedguro</span><span class="flag">🇮🇱</span><span class="h">· 9h</span></div><div class="tx">now we can't see views on the web also.</div></div></div>
+        <div class="tip" id="tip">Account based in United Kingdom</div>
+      </div>
+    </div></div></div>
+  </section>
+  <section class="beat" id="b9">
+    <div class="bg dark"><div class="glow" style="background:#3d1f8a;left:900px;top:-110px"></div></div><div class="copy"><div class="l1" data-cap="Export your"></div><div class="l2" data-cap="bookmarks."></div></div>
+    <div class="ui "><div class="tilt"><div class="z stagec" style="zoom:2.45;position:relative">
+      <div class="pop">
+        <div class="ph2"><span class="ttl"><img src="/icon.png" alt="">Export bookmarks</span><span>Running in your X tab</span></div>
+        <div class="lim" id="lim"><span>20</span><span>100</span><span>500</span><span class="on">All</span></div>
+        <div class="fmt" id="fmt"><span>CSV</span><span>MD</span><span>JSON</span></div>
+      </div>
+      <div class="pillbar" id="pill"><span class="n">Exporting bookmarks… 0</span><i>Save now</i><i class="g">Cancel</i></div>
+    </div></div></div>
+  </section>
+  <section class="beat outro" id="b10">
+    <div class="bg dark"><div class="glow" style="background:#0b3bff;left:310px;top:-110px;opacity:.5"></div></div>
+    <div class="ui c" style="flex-direction:column">
+      <div class="brand"><img src="/icon.png" alt="">Chirpkit</div>
+      <div class="line">Free and open source.</div>
+      <div class="url">Get it at <b>chirpkit.online</b></div>
+    </div>
+  </section>
+
+  <div id="ring"></div>
+  <div id="cursor"><svg viewBox="0 0 28 28"><path d="M6 3v20l5-5 3.5 8 3.6-1.5-3.5-7.7h7z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+</div>
+
+<script>
+// ---------------------------------------------------------------- timeline (seconds)
+const B = [
+  ['c1', 0.0, 2.0], ['c2', 2.0, 4.0],
+  ['b1', 4.0, 6.5], ['b2', 6.5, 8.0], ['b3', 8.0, 12.5], ['b4', 12.5, 15.0], ['b5', 15.0, 18.5],
+  ['b6', 18.5, 22.5], ['b7', 22.5, 26.5], ['b8', 26.5, 30.0], ['b9', 30.0, 34.0], ['b10', 34.0, 38.5],
+];
+const S = Object.fromEntries(B.map(([id, a]) => [id, a]));
+const DURATION = 38.5, FPS = 30;
+const CUES = [];   // sound cues: { t, kind }
+B.forEach(([id, a], i) => { if (i) CUES.push({ t: a, kind: 'cut' }); });
+
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n))).replace('.0', '');
+
+// beat 3 swaps its second line for the bookmark count
+{ const l2 = document.querySelector('#b3 .l2'); const w = document.createElement('div'); w.style.position = 'relative'; l2.replaceWith(w); w.appendChild(l2); const alt = document.createElement('div'); alt.className = 'l2 alt'; alt.dataset.cap = 'Bookmarks too.'; alt.style.cssText = 'position:absolute;left:0;top:0'; w.appendChild(alt); }
+// split captions into words
+document.querySelectorAll('[data-cap]').forEach((c) => {
+  c.innerHTML = c.dataset.cap.split('|').map((line) => line.split(' ').map((w, i, a) => `<span class="w">${w}${i < a.length - 1 ? ' ' : ''}</span>`).join('')).join('<br>');
+});
+// beat 3 reuses the hook post
+$('#b3 .z').appendChild($('#b1 .scene').cloneNode(true));
+const feedImgs = Array.from({ length: 96 }, (_, i) => { const im = new Image(); im.src = `/launch/feed/f${String(i + 1).padStart(3, '0')}.jpg`; return im; });
+
+function words(el, t, t0, step = 0.055) {
+  el.querySelectorAll('.w').forEach((w, i) => {
+    const p = eo(seg(t, t0 + i * step, t0 + i * step + 0.42));
+    w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 40}px)`; w.style.filter = p < 1 ? `blur(${(1 - p) * 14}px)` : '';
+  });
+}
+function enter(el, t, t0, dy = 60, dur = 0.5) {
+  const p = eo(seg(t, t0, t0 + dur));
+  el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`;
+}
+function drift(el, u, len, t0 = 0, ry = [-15, -7], rx = [5, 2]) {
+  const p = eo(seg(u, t0, t0 + 0.6)), d = eio(seg(u, 0, len));
+  const a = ry[0] + (ry[1] - ry[0]) * d, b = rx[0] + (rx[1] - rx[0]) * d;
+  el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 70}px) rotateY(${a}deg) rotateX(${b}deg)`;
+}
+function center(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+
+// cursor: list of [time, x, y] stops; moves with ease between them
+let cur = null;
+function cursorPath(t, stops, clicks, from) {
+  if (!stops.length || t < stops[0][0] - 0.6) return null;
+  let x, y;
+  const start = from || [stops[0][1] + 260, stops[0][2] + 300];
+  const pts = [[stops[0][0] - 0.6, ...start], ...stops];
+  for (let i = 0; i < pts.length; i++) {
+    if (i === pts.length - 1 || t < pts[i + 1][0]) {
+      if (i === pts.length - 1) { x = pts[i][1]; y = pts[i][2]; break; }
+      const a = pts[i], b = pts[i + 1];
+      const moveStart = Math.max(a[0], b[0] - 0.7);
+      const p = eio(seg(t, moveStart, b[0]));
+      x = a[1] + (b[1] - a[1]) * p; y = a[2] + (b[2] - a[2]) * p; break;
+    }
+  }
+  let s = 1, ring = null;
+  for (const c of clicks) {
+    if (t >= c - 0.08 && t < c + 0.14) s = 0.84;
+    if (t >= c && t < c + 0.45) ring = seg(t, c, c + 0.45);
+  }
+  return { x, y, s, ring, o: eo(seg(t, stops[0][0] - 0.6, stops[0][0] - 0.3)) };
+}
+function drawCursor(c) {
+  const el = $('#cursor'), r = $('#ring');
+  if (!c) { el.style.opacity = 0; r.style.opacity = 0; return; }
+  el.style.opacity = c.o;
+  el.style.transform = `translate(${c.x - 8}px, ${c.y - 6}px) scale(${c.s})`;
+  if (c.ring != null) {
+    r.style.left = c.x + 'px'; r.style.top = c.y + 'px';
+    r.style.opacity = (1 - c.ring) * 0.9; r.style.transform = `scale(${0.3 + c.ring * 1.1})`;
+  } else r.style.opacity = 0;
+}
+
+// ---------------------------------------------------------------- per beat
+const scenes = {
+  c1(u) {
+    $('#c1 .ph').style.transform = `scale(${1.1 - 0.06 * seg(u, 0, 2.3)})`;
+    $('#c1 .cine').style.opacity = eo(seg(u, 0, 0.6));
+    words($('#c1 .say'), u, 0.3, 0.09);
+  },
+  c2(u) {
+    $('#c2 .ph').style.transform = `scale(${1.04 + 0.05 * seg(u, -0.3, 2.0)}) translateX(${-12 * seg(u, 0, 2)}px)`;
+    words($('#c2 .say'), u, 0.2, 0.07);
+  },
+  b1(u) {
+    const sc = $('#b1 .scene');
+    const vw = sc.querySelector('.vw'); vw.style.maxWidth = '0'; vw.style.opacity = 0; vw.style.padding = '0';
+    sc.querySelector('.bn').style.maxWidth = '0';
+    drift($('#b1 .tilt'), u, 2.5, -1, [-7, 0], [4, 0]);
+  },
+  b2(u) {
+    words($('#b2 .copy'), u, 0.05, 0.08);
+    enter($('#b2 .brand'), u, 0.55, 30, 0.45);
+  },
+  b3(u) {
+    words($('#b3 .l1'), u, 0.05); words($('#b3 .l2:not(.alt)'), u, 0.25);
+    const sw = seg(u, 2.45, 2.75); $('#b3 .l2:not(.alt)').style.opacity = 1 - sw; words($('#b3 .alt'), u, 2.55, 0.06);
+    drift($('#b3 .tilt'), u, 4.5);
+    const sc = $('#b3 .scene');
+    const vw = sc.querySelector('.vw'), n = vw.querySelector('.n');
+    const pv = eo(seg(u, 0.7, 1.25));
+    vw.style.maxWidth = pv * 110 + 'px'; vw.style.opacity = pv; vw.style.padding = `0 ${8 * pv}px 0 ${6 * pv}px`;
+    n.textContent = short(7300 * eo(seg(u, 0.75, 1.9)));
+    const hl = u >= 0.7 && u < 2.6;
+    vw.style.color = hl ? '#1d9bf0' : ''; vw.style.background = hl ? 'rgba(29,155,240,.14)' : '';
+    const bm = sc.querySelector('.bm'), bn = bm.querySelector('.bn');
+    const pb = eo(seg(u, 2.6, 3.0));
+    bn.style.maxWidth = pb * 30 + 'px'; bn.style.paddingLeft = pb * 3 + 'px';
+    const hb = u >= 2.6;
+    bm.style.color = hb ? '#1d9bf0' : ''; bm.style.background = hb ? 'rgba(29,155,240,.14)' : '';
+  },
+  b4(u) {
+    words($('#b4 .copy'), u, 0.05);
+    drift($('#b4 .tilt'), u, 4);
+    const i = Math.min(95, Math.floor(u * 30));
+    const img = $('#feed'); if (img.getAttribute('src') !== feedImgs[i].src) img.src = feedImgs[i].src;
+  },
+  b5(u) {
+    words($('#b5 .copy'), u, 0.05);
+    drift($('#b5 .tilt'), u, 4);
+    const p = eio(seg(u, 1.25, 1.9));
+    $('#paidfold').style.gridTemplateRows = `${1 - p}fr`;
+    $('#stripfold').style.gridTemplateRows = `${p}fr`;
+    $('#paidfold').style.opacity = 1 - p * 0.6;
+  },
+  b6(u) {
+    words($('#b6 .copy'), u, 0.05);
+    drift($('#b6 .tilt'), u, 4);
+    const dl = $('#dl'), toast = $('#dltoast');
+    const hot = u >= 1.25 && u < 1.55, spin = u >= 1.55 && u < 2.45, ok = u >= 2.45;
+    dl.className = 'a' + (hot || spin ? ' hot' : '') + (ok ? ' ok' : '');
+    const want = spin ? 'spin' : ok ? 'ok' : 'dl';
+    if (dl.dataset.s !== want) {
+      dl.dataset.s = want;
+      dl.innerHTML = spin ? '<span class="spin"></span>' : `<svg><use href="#i-${ok ? 'check' : 'dl'}"/></svg>`;
+    }
+    const sp = dl.querySelector('.spin'); if (sp) sp.style.transform = `rotate(${u * 540}deg)`;
+    const tp = eo(seg(u, 2.5, 2.85));
+    toast.style.opacity = tp; toast.style.transform = `translate(-50%, ${(1 - tp) * 12}px)`;
+  },
+  b7(u) {
+    words($('#b7 .copy'), u, 0.05);
+    drift($('#b7 .tilt'), u, 4);
+    const theme = u < 1.4 ? 2 : u < 2.15 ? 0 : u < 2.9 ? 1 : 2;
+    const names = ['light', 'dim', 'dark'];
+    $('#pc').className = 'pc ' + names[theme];
+    $('#sg').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i === theme));
+    const tp = eo(seg(u, 3.4, 3.7));
+    $('#imgtoast').style.opacity = tp; $('#imgtoast').style.transform = `translate(-50%, ${(1 - tp) * -10}px)`;
+  },
+  b8(u) {
+    words($('#b8 .copy'), u, 0.05);
+    drift($('#b8 .tilt'), u, 4);
+    $('#b8').querySelectorAll('.flag').forEach((f, i) => {
+      const p = seg(u, 0.75 + i * 0.28, 1.15 + i * 0.28);
+      f.style.opacity = p > 0 ? 1 : 0; f.style.transform = `scale(${p > 0 ? back(p) : 0})`;
+    });
+    const tip = $('#tip'), sc = $('#ctry'), f = sc.querySelector('.flag');
+    const tp = eo(seg(u, 2.2, 2.45));
+    let fx = 0, fy = 0; for (let n = f; n && n !== sc; n = n.offsetParent) { fx += n.offsetLeft; fy += n.offsetTop; }
+    tip.style.left = (fx + f.offsetWidth / 2 - tip.offsetWidth / 2) + 'px';
+    tip.style.top = (fy - tip.offsetHeight - 8) + 'px';
+    tip.style.opacity = tp; tip.style.transform = `translateY(${(1 - tp) * 6}px)`;
+  },
+  b9(u) {
+    words($('#b9 .copy'), u, 0.05);
+    drift($('#b9 .tilt'), u, 4);
+    const lim = $('#lim').querySelectorAll('span'), fm = $('#fmt').querySelectorAll('span');
+    const picked = u >= 1.3 ? 1 : 3;
+    lim.forEach((s, i) => s.classList.toggle('on', i === picked));
+    fm.forEach((s, i) => s.classList.toggle('on', i === 0 && u >= 1.95));
+    const pill = $('#pill'), n = pill.querySelector('.n');
+    const pp = eo(seg(u, 2.05, 2.35));
+    pill.style.opacity = pp; pill.style.transform = `translateY(${(1 - pp) * 10}px)`;
+    const k = Math.round(100 * seg(u, 2.1, 3.2));
+    const fin = u >= 3.25;
+    pill.classList.toggle('fin', fin);
+    n.textContent = fin ? 'Saved 100 bookmarks to CSV' : `Exporting bookmarks… ${k}`;
+  },
+  b10(u) {
+    enter($('#b10 .brand'), u, 0.05, 40, 0.5);
+    enter($('#b10 .line'), u, 0.35, 30, 0.45);
+    const p = seg(u, 0.7, 1.15);
+    const url = $('#b10 .url'); url.style.opacity = p > 0 ? 1 : 0; url.style.transform = `scale(${p > 0 ? back(p) : 0.6})`;
+  },
+};
+
+// cursor scripts per beat: returns {stops:[[t,x,y]], clicks:[t]} in absolute time
+function cursorFor(id, a) {
+  if (id === 'b6') { const [x, y] = center($('#dl')); return { stops: [[a + 1.25, x, y]], clicks: [a + 1.5] }; }
+  if (id === 'b7') {
+    const s = $('#sg').querySelectorAll('span'); const pts = [...s].map(center); const pb = center($('#png'));
+    return { stops: [[a + 1.3, ...pts[0]], [a + 2.05, ...pts[1]], [a + 2.8, ...pts[2]], [a + 3.3, ...pb]], clicks: [a + 1.38, a + 2.13, a + 2.88, a + 3.38] };
+  }
+  if (id === 'b8') { const [x, y] = center($('#ctry .flag')); return { stops: [[a + 2.15, x, y + 6]], clicks: [] }; }
+  if (id === 'b9') {
+    const l = center($('#lim').querySelectorAll('span')[1]), f = center($('#fmt').querySelectorAll('span')[0]);
+    return { stops: [[a + 1.22, ...l], [a + 1.88, ...f]], clicks: [a + 1.3, a + 1.95] };
+  }
+  return null;
+}
+const cursorCache = {};
+
+window.render = function (t) {
+  let active = null;
+  for (const [id, a, b] of B) {
+    const el = document.getElementById(id);
+    const on = t >= a && t < b;
+    const overlap = id === 'c2' && t >= a - 0.35 && t < a;   // c2 sits under c1 while it dissolves
+    if (!on && !overlap) { el.style.opacity = 0; continue; }
+    if (overlap) { el.style.opacity = 1; el.style.zIndex = 0; scenes[id](t - a); continue; }
+    el.style.zIndex = id === 'c1' ? 2 : 1;
+    active = [id, a, b];
+    const u = t - a;
+    // the cinematic shots dissolve into each other, the rest cut on the beat
+    const tail = id === 'c1' ? 0.35 : id === 'c2' ? 0.2 : 0.1;
+    const fadeOut = id === 'b10' ? 1 - seg(t, b - 0.6, b) : 1 - seg(t, b - tail, b);
+    el.style.opacity = fadeOut;
+    scenes[id](u);
+  }
+  let c = null;
+  if (active) {
+    const [id, a] = active;
+    const cs = cursorFor(id, a);
+    if (cs) c = cursorPath(t, cs.stops, cs.clicks);
+  }
+  drawCursor(c);
+  return document.fonts.status;
+};
+
+// sound cue list (for sound design)
+CUES.push(
+  { t: S.b3 + 0.7, kind: 'pop' }, { t: S.b3 + 2.6, kind: 'pop' },
+  { t: S.b5 + 1.25, kind: 'fold' },
+  { t: S.b6 + 1.5, kind: 'click' }, { t: S.b6 + 2.5, kind: 'toast' },
+  { t: S.b7 + 1.38, kind: 'click' }, { t: S.b7 + 2.13, kind: 'click' }, { t: S.b7 + 2.88, kind: 'click' }, { t: S.b7 + 3.38, kind: 'click' }, { t: S.b7 + 3.4, kind: 'toast' },
+  { t: S.b8 + 0.75, kind: 'pop' }, { t: S.b8 + 1.03, kind: 'pop' }, { t: S.b8 + 1.31, kind: 'pop' },
+  { t: S.b9 + 1.3, kind: 'click' }, { t: S.b9 + 1.95, kind: 'click' }, { t: S.b9 + 3.25, kind: 'toast' },
+  { t: S.b10 + 0.7, kind: 'pop' },
+);
+window.META = { DURATION, FPS, CUES };
+</script>
+</body>
+</html>
