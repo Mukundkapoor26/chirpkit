@@ -55,8 +55,8 @@ header.top nav a.l:hover { color: var(--fg); }
 .btn:hover { opacity: .9; } .btn:active { transform: scale(.98); }
 .btn svg { width: 18px; height: 18px; }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line2); cursor: default; }
-.btn.ghost:hover { opacity: 1; } .btn.ghost:active { transform: none; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line2); }
+.btn.ghost:hover { opacity: 1; background: var(--card2); }
 .btn em { font-style: normal; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--card2); color: var(--muted); }
 .btn.sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
 
@@ -268,6 +268,7 @@ h2 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0; text-align
 .faq { max-width: 640px; margin: 40px auto 0; padding: 6px; border-radius: 26px; background: var(--card2); border: 1px solid var(--line); }
 .faq details { border-radius: 20px; background: var(--card); }
 .faq details + details { margin-top: 6px; }
+.faq details p a { text-decoration: underline; text-underline-offset: 3px; }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; font-size: 15.5px; font-weight: 500; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; width: 14px; height: 14px; flex: none; transition: transform .25s;
@@ -327,14 +328,15 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
     <nav>
       <a class="l" href="#features">Features</a>
       <a class="l" href="#faq">FAQ</a>
-      <a class="btn sm" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>GitHub</a>
+      <a class="l" href="https://github.com/Mukundkapoor26/chirpkit">GitHub</a>
+      <a class="btn sm" href="https://chromewebstore.google.com/detail/chirpkit-x-twitter-view-c/cjpdbojmaojepjpeinbiaaofdenknlie"><svg><use href="#i-chrome"/></svg>Add to Chrome</a>
     </nav>
   </header>
 
   <section class="hero">
     <h1 class="disp">See view counts on X.<br>Hide every ad.</h1>
     <p class="sub">Chirpkit is a free Chrome extension for X (Twitter). It brings back the view count on every post, hides ads and paid partnerships, and downloads any video in one click.</p>
-    <div class="cta" id="get"><a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>Get it on GitHub</a><span class="btn ghost" aria-disabled="true"><svg><use href="#i-chrome"/></svg>Chrome Web Store<em>Coming soon</em></span></div>
+    <div class="cta" id="get"><a class="btn" href="https://chromewebstore.google.com/detail/chirpkit-x-twitter-view-c/cjpdbojmaojepjpeinbiaaofdenknlie"><svg><use href="#i-chrome"/></svg>Add to Chrome, it's free</a><a class="btn ghost" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>View on GitHub</a></div>
     <p class="note"><b>Totally free</b> and open source. No account. The extension collects nothing.</p>
 
     <div class="tabs" role="tablist" aria-label="Where you use it">
@@ -491,15 +493,15 @@ footer.ft a { text-decoration: none; } footer.ft a:hover { color: var(--fg); }
       <details><summary>Is it really free?</summary><p>Yes. Chirpkit is free and open source under the MIT licence. There's no paid plan, no account and no catch.</p></details>
       <details><summary>Why did view counts disappear from X?</summary><p>X stopped showing the view count on posts in the web app. The number still comes to your browser with each post, so Chirpkit reads it and shows it again in the same place.</p></details>
       <details><summary>Does it hide ads without X Premium?</summary><p>Yes. Promoted posts are removed before X draws them, on the free plan and every paid plan.</p></details>
-      <details><summary>When will it be on the Chrome Web Store?</summary><p>Very soon. Until then, download it from GitHub, open chrome://extensions, switch on Developer mode and click Load unpacked.</p></details>
+      <details><summary>Is Chirpkit on the Chrome Web Store?</summary><p>Yes. <a href="https://chromewebstore.google.com/detail/chirpkit-x-twitter-view-c/cjpdbojmaojepjpeinbiaaofdenknlie">Add it from the Chrome Web Store</a> in one click and it updates itself. If you'd rather run the source, download it from GitHub, open chrome://extensions, switch on Developer mode and click Load unpacked.</p></details>
       <details><summary>Is my data safe?</summary><p>The extension has no server and collects nothing. Settings stay in your browser and it never sees your password. Read the <a href="/privacy">privacy policy</a>.</p></details>
     </div>
   </section>
 
   <section class="final">
     <h2 class="disp">Free. Open source. No catch.</h2>
-    <p>A small tool that puts X back the way you liked it. Coming soon to the Chrome Web Store.</p>
-    <div class="cta" style="margin-top:0"><a class="btn" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>Get it on GitHub</a><span class="btn ghost" aria-disabled="true"><svg><use href="#i-chrome"/></svg>Chrome Web Store<em>Coming soon</em></span></div>
+    <p>A small tool that puts X back the way you liked it. Free on the Chrome Web Store.</p>
+    <div class="cta" style="margin-top:0"><a class="btn" href="https://chromewebstore.google.com/detail/chirpkit-x-twitter-view-c/cjpdbojmaojepjpeinbiaaofdenknlie"><svg><use href="#i-chrome"/></svg>Add to Chrome, it's free</a><a class="btn ghost" href="https://github.com/Mukundkapoor26/chirpkit"><svg><use href="#i-gh"/></svg>View on GitHub</a></div>
   </section>
 
   <footer class="ft">

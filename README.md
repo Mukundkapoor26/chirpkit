@@ -26,7 +26,9 @@ Each feature can be switched on or off from the toolbar popup.
 
 ## Install
 
-Chirpkit isn't on the Chrome Web Store (yet), so load it unpacked. It takes 30 seconds:
+**[Add Chirpkit from the Chrome Web Store](https://chromewebstore.google.com/detail/chirpkit-x-twitter-view-c/cjpdbojmaojepjpeinbiaaofdenknlie)**. It's free and updates itself.
+
+Or load the source unpacked. It takes 30 seconds:
 
 1. [Download the ZIP](../../archive/refs/heads/main.zip) and unzip it (or `git clone` this repo).
 2. Open `chrome://extensions` in Chrome.
