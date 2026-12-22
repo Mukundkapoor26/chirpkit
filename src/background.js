@@ -18,7 +18,7 @@ chrome.runtime.onMessage.addListener((msg) => {
 });
 
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.storage.sync.get({ views: true, hideAds: true, hidePaid: false, download: true, card: true, country: false }, (s) => chrome.storage.sync.set(s));
+  chrome.storage.sync.get({ views: true, hideAds: true, hidePaid: false, download: true, transcript: true, card: true, country: false }, (s) => chrome.storage.sync.set(s));
 });
 
 // X tabs that were already open when Chirpkit was installed or updated don't

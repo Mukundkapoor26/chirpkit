@@ -5,7 +5,7 @@
 
   XU.VERSION = (() => { try { return chrome.runtime.getManifest().version; } catch { return ''; } })();
   XU.SETTINGS_KEY = 'x-utility-settings';
-  XU.DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
+  XU.DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, transcript: true, card: true, country: false };
   XU.settings = { ...XU.DEFAULTS };
   try { XU.settings = { ...XU.DEFAULTS, ...JSON.parse(localStorage.getItem(XU.SETTINGS_KEY) || '{}') }; } catch { /* ignore */ }
 
@@ -28,10 +28,11 @@
   } catch { /* extension context gone */ }
 
   // ---------------------------------------------------------------- post data from inject.js
-  /** post id -> { views?, videos?, quoted?, paid?, post? } */
+  /** post id -> { views?, videos?, clips?, quoted?, paid?, post? } */
   XU.tweets = new Map();
   const dataListeners = [];
   XU.onData = (fn) => dataListeners.push(fn);
+  XU.changed = () => dataListeners.forEach((fn) => fn());
   window.addEventListener('message', (e) => {
     if (e.source !== window || !e.data) return;
     if (e.data.__xUtility === 'tweets') {
@@ -110,6 +111,7 @@
     views: 'M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z',
     download: 'M11.99 16.5l-5.7-5.7 1.42-1.42 3.28 3.3V2h2v10.68l3.3-3.3 1.41 1.42-5.71 5.7zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z',
     check: 'M9.64 18.952l-5.55-4.861 1.317-1.504 3.951 3.459 8.459-10.948L19.4 6.32 9.64 18.952z',
+    transcript: 'M5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11A2.5 2.5 0 0 1 5.5 4zm0 2a.5.5 0 0 0-.5.5v11c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5zM7 10.5h3v2H7zm5 0h5v2h-5zM7 14h5v2H7zm7 0h3v2h-3z',
     image: 'M3 5.5C3 4.12 4.12 3 5.5 3h13C19.88 3 21 4.12 21 5.5v13c0 1.38-1.12 2.5-2.5 2.5h-13C4.12 21 3 19.88 3 18.5v-13zM5.5 5c-.28 0-.5.22-.5.5v9.09l3.5-3.5 4 4 2.5-2.5 4 4V5.5c0-.28-.22-.5-.5-.5h-13zM19 18.5l-4-4-2.5 2.5-4-4L5 16.41v2.09c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5zM16 9.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z',
   };
 

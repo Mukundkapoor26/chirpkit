@@ -16,7 +16,7 @@
   window.__xUtilityInjected = '1.1.0';
 
   const SETTINGS_KEY = 'x-utility-settings';
-  const DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, card: true, country: false };
+  const DEFAULTS = { views: true, bookmarks: true, hideAds: true, hidePaid: false, download: true, transcript: true, card: true, country: false };
   const ORIGIN = location.origin;
 
   function settings() {
@@ -42,14 +42,16 @@
     return mp4s[0].url;
   }
   const SKIP_KEYS = new Set(['quoted_tweet_results', 'retweeted_status_result', 'quotedRefResult']);
-  function videosOf(tweet) {
+  // [{ url: best mp4, hls: playlist (lists the captions), ms: length }]
+  function clipsOf(tweet) {
     const out = [];
     (function walk(o, depth) {
       if (!o || typeof o !== 'object' || depth > 25) return;
       if (o !== tweet && o.__typename === 'Tweet') return; // another post's media
       if (o.video_info && o.video_info.variants) {
         const url = bestMp4(o.video_info);
-        if (url && !out.includes(url)) out.push(url);
+        const list = o.video_info.variants.find((v) => /mpegurl/i.test(v.content_type || '') && v.url);
+        if (url && !out.some((c) => c.url === url)) out.push({ url, hls: (list && list.url) || null, ms: o.video_info.duration_millis || 0 });
         return;
       }
       for (const k in o) if (!SKIP_KEYS.has(k)) walk(o[k], depth + 1);
@@ -137,13 +139,14 @@
       media: mediaOf(t),
     };
   }
-  // One record per post: { views, videos, quoted, paid, post }
+  // One record per post: { views, videos, clips, quoted, paid, post }
   function recordOf(t) {
     const rec = {};
     const c = t.views && t.views.count;
     if (c != null && c !== '') rec.views = Number(c);
-    const vids = videosOf(t);
-    if (vids.length) rec.videos = vids;
+    const vids = clipsOf(t);
+    if (vids.length) rec.videos = vids.map((c) => c.url);
+    if (vids.some((c) => c.hls)) rec.clips = vids.filter((c) => c.hls);
     const q = unwrapTweet(t.quoted_tweet_results);
     if (q) rec.quoted = q.rest_id;
     const cd = t.content_disclosure && t.content_disclosure.advertising_disclosure;

@@ -18,6 +18,7 @@
 - **No ads.** Promoted posts are removed from your timelines, replies and search, whatever plan you're on.
 - **Hide paid partnerships.** Optionally hide posts that are marked as paid promotion.
 - **Media download.** Posts with a video, GIF or photos (or a quoted one) get a download button next to Share. One click saves the highest-quality MP4 or the full-size photos to `Downloads/Chirpkit/`.
+- **Video transcript.** Videos that X has captions for get a transcript button. Read along beside the video, click a line to jump to it, then copy the text or save it as TXT or SRT.
 - **Save as image.** Turn any post into a clean card (light, dim or dark), then copy it or download it as a PNG.
 - **Export bookmarks.** Download all your bookmarks as CSV, Markdown or JSON, with text, author, date, stats and media links.
 - **Account country.** Optionally show a flag next to each author's @handle from X's "Account based in" info.
@@ -44,9 +45,10 @@ X's web app still receives the view count, the "promoted" and "paid partnership"
 
 - `src/inject.js` runs in the page. It reads X's API responses (`fetch` and `XMLHttpRequest`) and the first screen that X streams into the HTML on a fresh page load, collects each post's data, and removes promoted entries before X renders them. For bookmark export and account country it replays X's own requests with your session.
 - `src/content.js` adds the views counter and buttons to each post's action bar, built from X's own CSS classes so hover colours and spacing match. `src/card.js` draws the image card, `src/export.js` builds the bookmark files.
+- `src/transcript.js` finds a video's captions and draws the transcript panel.
 - `src/background.js` saves videos with Chrome's downloads API.
 
-**Privacy:** there's no server, no analytics and no tracking. Chirpkit only talks to x.com (with your own session, for the country lookup and bookmark export) and X's video servers (for downloads). See [PRIVACY.md](PRIVACY.md).
+**Privacy:** there's no server, no analytics and no tracking. Chirpkit only talks to x.com (with your own session, for the country lookup and bookmark export) and X's video servers (for downloads and captions). See [PRIVACY.md](PRIVACY.md).
 
 ## Notes
 

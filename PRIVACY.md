@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated: December 15, 2026_
+_Last updated: December 22, 2026_
 
 Chirpkit is a browser extension that changes how x.com looks and adds a few tools to it. It is open source: every line of code is public on GitHub.
 
@@ -15,6 +15,7 @@ Nothing. Chirpkit has no server, no analytics, no tracking and no ads. The devel
   - **Account country:** looks up the "Account based in" country of authors on screen, using X's own "About this account" request. Results are cached on your device for up to 30 days.
   - **Bookmark export:** pages through your bookmarks using X's own bookmarks request and saves the file to your computer.
 - **Downloads video files** from X's video servers (video.twimg.com) when you click the download button.
+- **Reads captions** from X's video servers (video.twimg.com): it checks whether the videos on screen have captions, and loads them when you open a transcript. You can switch this off in the popup.
 - **Stores your settings** with Chrome's storage (synced by Chrome if you use Chrome Sync) and the country cache in local storage.
 
 None of this data is sent anywhere other than x.com and X's own media servers, and nothing is shared with or sold to anyone.

@@ -1,6 +1,6 @@
 // Chirpkit: draws into X's pages (isolated world).
 //   - views counter in each post's action bar (X's own classes and bar-chart icon)
-//   - video download and save-as-image buttons next to Share
+//   - media download, transcript and save-as-image buttons next to Share
 //   - hides ads and, if chosen, paid partnerships
 //   - "Account based in" flag next to the author's @handle
 (() => {
@@ -129,6 +129,10 @@
     const id = btn.getAttribute('data-xu-id');
     const t = XU.tweets.get(id);
     if (t && t.post && XU.openCard) XU.openCard(id);
+  }
+
+  function onTranscript(btn) {
+    XU.openTranscript(btn.getAttribute('data-xu-id'), btn);
   }
 
   // ---------------------------------------------------------------- bookmark count
@@ -278,7 +282,7 @@
     // Bookmarks
     bookmarkCount(group, t, s.bookmarks, id);
     // No full record yet (text, photos, videos): ask X for this post once.
-    if (id && (s.download || s.card) && !(t && t.post && t.post.text != null)) fetchCounts(id);
+    if (id && (s.download || s.transcript || s.card) && !(t && t.post && t.post.text != null)) fetchCounts(id);
 
     // Download
     let dl = group.querySelector('[data-xu-download]');
@@ -290,6 +294,17 @@
       dl.setAttribute('data-xu-id', id);
       if (user) dl.setAttribute('data-xu-user', user);
     } else if (dl) dl.remove();
+
+    // Transcript, only on videos X has captions for
+    let tr = group.querySelector('[data-xu-transcript]');
+    if (s.transcript && XU.transcriptsFor(id, inView(group)).length) {
+      if (!tr) {
+        tr = buildIconButton(group, 'data-xu-transcript', 'Transcript', ICONS.transcript, onTranscript);
+        const next = group.querySelector('[data-xu-download], [data-xu-card]');
+        if (next) next.before(tr); else placeBeforeShare(group, tr);
+      }
+      tr.setAttribute('data-xu-id', id);
+    } else if (tr) tr.remove();
 
     // Save as image
     let card = group.querySelector('[data-xu-card]');

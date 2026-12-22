@@ -1,10 +1,10 @@
-# Chrome Web Store submission: Chirpkit 1.2.5
+# Chrome Web Store submission: Chirpkit 1.3.0
 
 Everything the developer console asks for, in order. Files are in this repo.
 
 ## 1. Package
 
-Upload `dist/chirpkit-1.2.5.zip` (Build → Package → Upload new package).
+Upload `dist/chirpkit-1.3.0.zip` (Build → Package → Upload new package).
 
 ## 2. Store listing
 
@@ -15,7 +15,7 @@ Upload `dist/chirpkit-1.2.5.zip` (Build → Package → Upload new package).
 **Description:**
 
 ```
-X stopped showing view counts on the web. Chirpkit brings the view count back on every tweet, right after likes, exactly where it used to be. It also shows how many people bookmarked each post, hides ads and paid partnerships, and adds a video downloader, a tweet-to-image tool and a bookmark exporter.
+X stopped showing view counts on the web. Chirpkit brings the view count back on every tweet, right after likes, exactly where it used to be. It also shows how many people bookmarked each post, hides ads and paid partnerships, and adds a video downloader, video transcripts, a tweet-to-image tool and a bookmark exporter.
 
 Free, open source, no account and no tracking.
 
@@ -32,6 +32,9 @@ Promoted tweets are removed from your timeline before they show up, on any plan,
 
 ⬇ Twitter video and image downloader
 A download button sits next to Share on every video, GIF and photo. One click saves the best-quality MP4 or the full-size photos straight to your Downloads folder.
+
+💬 X video transcript
+Videos that X has captions for get a transcript button. Read along beside the video, click any line to jump to it, then copy the text or save it as TXT or SRT.
 
 🖼 Save a tweet as an image
 Turn any post into a clean card that looks exactly like X, in light, dim or dark, with or without the stats. Copy it or download a sharp PNG for slides, threads and newsletters.
@@ -77,7 +80,7 @@ Chirpkit is an independent project and is not affiliated with, endorsed by or sp
 
 **Single purpose:**
 ```
-Chirpkit improves the X (x.com) website: it restores view and bookmark counts on posts and adds related reading and saving tools (hide ads and paid partnerships, download videos, save a post as an image, export bookmarks, show the account's country), each with its own switch.
+Chirpkit improves the X (x.com) website: it restores view and bookmark counts on posts and adds related reading and saving tools (hide ads and paid partnerships, download videos, read video transcripts, save a post as an image, export bookmarks, show the account's country), each with its own switch.
 ```
 
 **Permission justifications:**
